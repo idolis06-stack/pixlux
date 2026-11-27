@@ -128,7 +128,7 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
 <div class="top"><span id="topTxt">משלוח חינם עד הבית לכל הארץ</span> <span id="cd" style="opacity:.8;white-space:nowrap"></span></div>
 <header><div class="wrap hbar">
   <a class="logo" href="#top" aria-label="PIXLUX">PIXLUX</a>
-  <nav aria-label="ניווט"><a href="#top">תאורת מסך</a><a href="#about">מי אנחנו</a><a href="#faq">שאלות נפוצות</a><a href="#policy">משלוחים והחזרות</a><a href="#contact">צור קשר</a></nav>
+  <nav aria-label="ניווט"><a href="#top">תאורת מסך</a><a href="#about">מי אנחנו</a><a href="#faq">שאלות נפוצות</a><a href="#contact">צור קשר</a></nav>
   <button class="cartBtn" id="openCart">סל קניות <b id="cartCount">0</b></button>
 </div></header>
 
@@ -195,11 +195,6 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
   <div id="faqList"></div>
 </div></section>
 
-<section class="band" id="policy"><div class="wrap two">
-  <div><h2>משלוחים</h2><p style="margin-top:10px" id="polShip"></p></div>
-  <div><h2>ביטולים והחזרות</h2><p style="margin-top:10px">אפשר לבטל עסקה תוך 14 יום מיום קבלת המוצר, לפי חוק הגנת הצרכן. המוצר צריך לחזור באריזה המקורית ובלי נזק. ההחזר יינתן באמצעי התשלום המקורי, בניכוי דמי ביטול של 5% או 100 ₪, הנמוך מביניהם, כקבוע בחוק. במוצר פגום ההחלפה או ההחזר מלאים, על חשבוננו. לביטול שלחו מייל ל-pixluxil@gmail.com עם מספר ההזמנה, וכתובת להחזרת המוצר תישלח אליכם במייל. ההחזר הכספי יבוצע תוך 14 יום מקבלת הודעת הביטול.</p></div>
-</div></section>
-
 <footer id="contact"><div class="wrap">
   <div class="fcols">
     <div><h3>PIXLUX</h3><p>תאורה לסטאפ שלך.</p><p style="margin-top:6px">@pixlux.il</p></div>
@@ -207,7 +202,8 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
     <div><h3>מידע</h3><a href="#policy">משלוחים והחזרות</a><a href="#faq">שאלות נפוצות</a><a href="#terms">תקנון ומדיניות פרטיות</a><a href="#a11y">הצהרת נגישות</a></div>
     <div><h3>תשלום</h3><p>PayPal</p></div>
   </div>
-  <details id="terms" style="margin-top:20px"><summary>תקנון ומדיניות פרטיות</summary><div><p>הרכישה באתר כפופה לחוק הגנת הצרכן. פרטים שתמסרו בהזמנה (שם, טלפון, מייל וכתובת) משמשים רק לטיפול בהזמנה, למשלוח ולשליחת קבלה, ולא יועברו לגורם אחר מלבד חברת המשלוחים. המחירים באתר כוללים משלוח. במקרה של טעות בולטת במחיר, נעדכן אתכם לפני חיוב.</p></div></details>
+  <details id="policy" style="margin-top:20px"><summary>משלוחים והחזרות</summary><div><p><b>משלוחים.</b> <span id="polShip"></span></p><p style="margin-top:8px"><b>ביטולים והחזרות.</b> אפשר לבטל עסקה תוך 14 יום מיום קבלת המוצר, לפי חוק הגנת הצרכן. המוצר צריך לחזור באריזה המקורית ובלי נזק. ההחזר יינתן באמצעי התשלום המקורי, בניכוי דמי ביטול של 5% או 100 ₪, הנמוך מביניהם, כקבוע בחוק. במוצר פגום ההחלפה או ההחזר מלאים, על חשבוננו. לביטול שלחו מייל ל-pixluxil@gmail.com עם מספר ההזמנה, וכתובת להחזרת המוצר תישלח אליכם במייל. ההחזר הכספי יבוצע תוך 14 יום מקבלת הודעת הביטול.</p></div></details>
+  <details id="terms"><summary>תקנון ומדיניות פרטיות</summary><div><p>הרכישה באתר כפופה לחוק הגנת הצרכן. פרטים שתמסרו בהזמנה (שם, טלפון, מייל וכתובת) משמשים רק לטיפול בהזמנה, למשלוח ולשליחת קבלה, ולא יועברו לגורם אחר מלבד חברת המשלוחים. המחירים באתר כוללים משלוח. במקרה של טעות בולטת במחיר, נעדכן אתכם לפני חיוב.</p></div></details>
   <details id="a11y"><summary>הצהרת נגישות</summary><div><p>האתר נבנה כך שיהיה קריא בכל גודל מסך, ניתן לניווט במקלדת, ובצבעים עם ניגודיות גבוהה. נתקלתם בבעיית נגישות? כתבו לנו ונטפל בה.</p></div></details>
   <div class="legal" id="legal"></div>
 </div></footer>
@@ -292,6 +288,7 @@ $('cmp').innerHTML=CMP.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).
 $('faqList').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join('');
 const shipLine=`משלוח חינם עד הבית לכל הארץ. ההזמנה נשלחת תוך 1–2 ימי עסקים ומגיעה תוך ${CONFIG.shipMin}–${CONFIG.shipMax} ימי עסקים. בכל הזמנה נשלח מספר מעקב.`;
 $('polShip').textContent=shipLine;
+const openDet=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'center'})}};addEventListener('hashchange',openDet);openDet();
 $('shipTxt').innerHTML=`<p>${shipLine}</p><p style="margin-top:8px">ביטול עסקה תוך 14 יום מקבלת המוצר. אחריות ${CONFIG.warrantyMonths} חודשים על תקלות במוצר: פס תקול מוחלף בחדש.</p>`;
 const ct=[];
 if(CONFIG.whatsapp)ct.push(`וואטסאפ: <a href="https://wa.me/${CONFIG.whatsapp}" style="display:inline">${CONFIG.phoneDisplay||CONFIG.whatsapp}</a>`);
