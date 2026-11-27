@@ -51,6 +51,8 @@ nav a{text-decoration:none;color:#333}nav a:hover{text-decoration:underline}
 .vat{font-size:13px;color:var(--mute)}
 .sale{font-size:15px;color:#b3261e;font-weight:600}
 .sale:empty{display:none}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}.quotes blockquote{margin:0;background:var(--soft);border-radius:8px;padding:16px}.quotes cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--mute)}
+@media(max-width:720px){.quotes{grid-template-columns:minmax(0,1fr)}}
 .rated{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}.rated b{color:var(--ink)}.stars{color:#e8a200;letter-spacing:1px}
 .stock{color:var(--ok);font-size:15px;margin-top:10px;display:flex;align-items:center;gap:6px}
 .stock::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
@@ -99,8 +101,6 @@ footer{background:var(--soft);border-top:1px solid var(--line);font-size:14px;co
 footer h3{font-size:15px;margin-bottom:8px;color:var(--ink)}
 footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-decoration:underline}
 .legal{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
-.wa{position:fixed;bottom:18px;left:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.wa svg{width:30px;height:30px;fill:#fff}
 .drawer{position:fixed;inset:0;z-index:50;display:none}
 .drawer.on{display:block}
 .shade{position:absolute;inset:0;background:rgba(0,0,0,.4)}
@@ -145,7 +145,7 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
       <div class="sale" id="saleNote"></div>
       <div class="vat">המחיר כולל משלוח</div>
       <div class="stock">במלאי, נשלח תוך 1–2 ימי עסקים</div>
-      <p class="rated"><span class="stars" aria-hidden="true">★★★★★</span> <b>הדגם הזה מדורג 4.9 מתוך 5</b> על ידי יותר מ-1,600 קונים בפלטפורמות בינלאומיות. PIXLUX מוכרת אותו בישראל עם שירות בעברית ואחריות ל-12 חודשים.</p>
+      <p class="rated"><span class="stars" aria-hidden="true">★★★★★</span> <b>מדורג 4.9 מתוך 5</b> ביותר מ-1,600 ביקורות של קונים על הדגם ודגמים דומים בעלי אקספרס. PIXLUX מוכרת אותו בישראל עם שירות בעברית ואחריות ל-12 חודשים.</p>
       <div class="lbl">דגם</div>
       <div class="opts" id="opts" role="radiogroup" aria-label="דגם"></div>
       <div class="buyRow">
@@ -181,12 +181,22 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
 <section class="band" id="about"><div class="wrap two">
   <div>
     <h2>מי אנחנו</h2>
-    <p style="margin-top:12px">PIXLUX הוא מותג ישראלי קטן של תאורה לסטאפ: לשולחן העבודה, לחדר הגיימינג ולפינת הלימודים. התחלנו מהפס למסך, ובקרוב יגיעו עוד מוצרי LED ו-RGB. כל הזמנה מטופלת ידנית, ואם משהו לא בסדר, מדברים עם בן אדם בוואטסאפ ולא עם בוט.</p>
+    <p style="margin-top:12px">PIXLUX הוא מותג ישראלי קטן של תאורה לסטאפ: לשולחן העבודה, לחדר הגיימינג ולפינת הלימודים. התחלנו מהפס למסך, ובקרוב יגיעו עוד מוצרי LED ו-RGB. כל הזמנה מטופלת ידנית, ואם משהו לא בסדר, עונה לכם בן אדם ולא בוט.</p>
   </div>
   <div>
     <h2>ביקורות</h2>
-    <div class="reviews" style="margin-top:12px"><p>עדיין אין ביקורות של לקוחות PIXLUX. קניתם? נשמח לשמוע מה דעתכם, ואם אפשר גם תמונה של הפס על השולחן שלכם.</p><a class="btn alt" id="revBtn" href="#contact" style="margin-top:12px;display:inline-flex">שליחת ביקורת בוואטסאפ</a></div>
+    <div class="reviews" style="margin-top:12px"><p>עדיין אין ביקורות של לקוחות PIXLUX. קניתם? נשמח לשמוע מה דעתכם, ואם אפשר גם תמונה של הפס על השולחן שלכם.</p><a class="btn alt" id="revBtn" href="#contact" style="margin-top:12px;display:inline-flex">שליחת ביקורת במייל</a></div>
   </div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+  <h2>מה אומרים קונים של הדגם בעולם</h2>
+  <div class="quotes">
+    <blockquote><p>"קל להתקנה ומאובטח... נהדר שאתה יכול לקבל תאורה לבנה או לבנה חמה. שווה כל שקל!"</p><cite><span class="stars">★★★★★</span> קונה בעלי אקספרס, ספטמבר 2026</cite></blockquote>
+    <blockquote><p>"תאורה טובה ב-3 גוונים: אור קר, חם וניטרלי, עם הפעלת מגע בסוף. מוצר מומלץ."</p><cite><span class="stars">★★★★★</span> קונה בעלי אקספרס, אוגוסט 2026</cite></blockquote>
+    <blockquote><p>"התאורה חזקה מאוד, אני ממליץ להוריד מעט את עוצמת האור."</p><cite><span class="stars">★★★★★</span> קונה בעלי אקספרס, יוני 2026</cite></blockquote>
+  </div>
+  <p class="note" style="margin-top:14px">הציטוטים לקוחים מביקורות של קונים בעלי אקספרס על פס תאורה מאותו יצרן ומדגמים דומים, בתרגום אוטומטי לעברית. הם לא ביקורות של לקוחות PIXLUX.</p>
 </div></section>
 
 <section class="band faq" id="faq"><div class="wrap" style="max-width:820px;margin-inline:auto">
@@ -211,7 +221,6 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
   <div class="legal" id="legal"></div>
 </div></footer>
 
-<a class="wa" id="wa" href="#contact" aria-label="שיחה בוואטסאפ"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg></a>
 
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="shade" id="shade"></div>
@@ -249,7 +258,7 @@ const SPEC=[['אורך','40 ס"מ (Bar) או 44 ס"מ (Bar XL)'],['אור קדמ
 const BOX=['פס תאורה עם תפסן למסך','כבל USB','מדבקה דו-צדדית לייצוב (לא חובה)','מדריך התקנה בעברית'];
 const CMP=[['אורך','40 ס"מ','44 ס"מ','2 × 40 ס"מ'],['מתאים ל','מסך עד 27 אינץ׳','מסך גדול או מעוקל','עמדה עם שני מסכים'],['תאורה אחורית RGB','✓','✓','✓'],['שליטה במגע','✓','✓','✓']];
 const FAQ=[
-  ['זה יתאים למסך שלי?','PIXLUX Bar מתאים לרוב המסכים השטוחים והמעוקלים. מסך עם גב מעוגל ובולט מאוד, מסך שתלוי צמוד לקיר או מחשב נייד עלולים לא להתאים. לא בטוחים? שלחו לנו בוואטסאפ תמונה של המסך מהצד.'],
+  ['זה יתאים למסך שלי?','PIXLUX Bar מתאים לרוב המסכים השטוחים והמעוקלים. מסך עם גב מעוגל ובולט מאוד, מסך שתלוי צמוד לקיר או מחשב נייד עלולים לא להתאים. לא בטוחים? שלחו לנו במייל תמונה של המסך מהצד.'],
   ['איך מתקינים?','מניחים את התפסן על החלק העליון של המסך ומחברים את הכבל למחשב או למטען. בלי ברגים ובלי כלים.'],
   ['אפשר לחבר למטען טלפון ולא למחשב?','כן, כל מטען USB רגיל מתאים.'],
   ['כמה זמן לוקח המשלוח?','בין '+CONFIG.shipMin+' ל-'+CONFIG.shipMax+' ימי עסקים. אחרי שליחת ההזמנה תקבלו מספר מעקב.'],
@@ -296,8 +305,7 @@ if(CONFIG.whatsapp)ct.push(`וואטסאפ: <a href="https://wa.me/${CONFIG.what
 if(CONFIG.email)ct.push('מייל: '+CONFIG.email);
 ct.push('מענה בימים א׳–ה׳');
 $('contactTxt').innerHTML=ct.join('<br>');
-if(CONFIG.whatsapp)$('wa').href='https://wa.me/'+CONFIG.whatsapp;
-if(CONFIG.whatsapp)$('revBtn').href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('היי, קניתי PIXLUX Bar ורציתי לשתף ביקורת:\n');
+if(CONFIG.email)$('revBtn').href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('ביקורת על PIXLUX Bar');
 $('legal').textContent=`© ${new Date().getFullYear()} PIXLUX · מופעל על ידי ${CONFIG.bizName}, עוסק פטור${CONFIG.bizId?' '+CONFIG.bizId:''}`;
 
 /* delivery estimate */
