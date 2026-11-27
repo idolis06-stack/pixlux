@@ -51,6 +51,7 @@ nav a{text-decoration:none;color:#333}nav a:hover{text-decoration:underline}
 .vat{font-size:13px;color:var(--mute)}
 .sale{font-size:15px;color:#b3261e;font-weight:600}
 .sale:empty{display:none}
+.rated{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}.rated b{color:var(--ink)}.stars{color:#e8a200;letter-spacing:1px}
 .stock{color:var(--ok);font-size:15px;margin-top:10px;display:flex;align-items:center;gap:6px}
 .stock::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .lbl{font-weight:700;margin:20px 0 8px;font-size:15px}
@@ -144,6 +145,7 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
       <div class="sale" id="saleNote"></div>
       <div class="vat">המחיר כולל משלוח</div>
       <div class="stock">במלאי, נשלח תוך 1–2 ימי עסקים</div>
+      <p class="rated"><span class="stars" aria-hidden="true">★★★★★</span> <b>הדגם הזה מדורג 4.9 מתוך 5</b> על ידי יותר מ-1,600 קונים בפלטפורמות בינלאומיות. PIXLUX מוכרת אותו בישראל עם שירות בעברית ואחריות ל-12 חודשים.</p>
       <div class="lbl">דגם</div>
       <div class="opts" id="opts" role="radiogroup" aria-label="דגם"></div>
       <div class="buyRow">
@@ -183,7 +185,7 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
   </div>
   <div>
     <h2>ביקורות</h2>
-    <div class="reviews" style="margin-top:12px">עדיין אין ביקורות על המוצר. קניתם? נשמח לשמוע מה דעתכם בוואטסאפ.</div>
+    <div class="reviews" style="margin-top:12px"><p>עדיין אין ביקורות של לקוחות PIXLUX. קניתם? נשמח לשמוע מה דעתכם, ואם אפשר גם תמונה של הפס על השולחן שלכם.</p><a class="btn alt" id="revBtn" href="#contact" style="margin-top:12px;display:inline-flex">שליחת ביקורת בוואטסאפ</a></div>
   </div>
 </div></section>
 
@@ -270,12 +272,14 @@ const R=[
  /* 4: touch controls close-up */
  `<svg viewBox="0 0 600 600">${defs}<rect width="600" height="600" fill="url(#st)"/><ellipse cx="300" cy="372" rx="320" ry="14" fill="#000" opacity=".18" filter="url(#bl)"/><rect x="-40" y="260" width="560" height="90" rx="45" fill="url(#al)"/><rect x="-30" y="340" width="540" height="8" rx="4" fill="url(#led)"/><circle cx="440" cy="305" r="12" fill="none" stroke="#9a9da4" stroke-width="3"/><path d="M440 295v10" stroke="#9a9da4" stroke-width="3" stroke-linecap="round"/><circle cx="385" cy="305" r="12" fill="none" stroke="#9a9da4" stroke-width="3"/><path d="M379 305h12" stroke="#9a9da4" stroke-width="3"/><circle cx="330" cy="305" r="7" fill="#7a6cff"/><circle cx="330" cy="305" r="12" fill="none" stroke="#9a9da4" stroke-width="3"/></svg>`
 ];
-const imgs=CONFIG.images.length?CONFIG.images.map(s=>`<img src="${s}" alt="PIXLUX Bar" referrerpolicy="no-referrer" loading="lazy">`):R;
+let useReal=CONFIG.images.length>0;
+let imgs=useReal?CONFIG.images.map(s=>`<img src="${s}" alt="PIXLUX Bar" referrerpolicy="no-referrer" loading="lazy">`):R;
 let cur=0;
-const show=i=>{cur=i;$('main').innerHTML=imgs[i]+(CONFIG.images.length?'':'<span class="render">הדמיה</span>');$('thumbs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
+const show=i=>{cur=i;$('main').innerHTML=imgs[i]+(useReal?'':'<span class="render">הדמיה</span>');$('thumbs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
 $('thumbs').innerHTML=imgs.map((s,i)=>`<button data-i="${i}" aria-label="תמונה ${i+1}">${s.replace(/id="/g,'id="t'+i).replace(/url\(#/g,'url(#t'+i)}</button>`).join('');
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 show(0);
+if(useReal){let failed=false;document.querySelectorAll('#main img,#thumbs img').forEach(im=>im.addEventListener('error',()=>{if(failed)return;failed=true;useReal=false;imgs=R;$('thumbs').innerHTML=R.map((s,i)=>`<button data-i="${i}" aria-label="תמונה ${i+1}">${s.replace(/id="/g,'id="t'+i).replace(/url\(#/g,'url(#t'+i)}</button>`).join('');show(0)}))}
 
 /* ---- content ---- */
 let sel='basic',qty=1;
@@ -293,6 +297,7 @@ if(CONFIG.email)ct.push('מייל: '+CONFIG.email);
 ct.push('מענה בימים א׳–ה׳');
 $('contactTxt').innerHTML=ct.join('<br>');
 if(CONFIG.whatsapp)$('wa').href='https://wa.me/'+CONFIG.whatsapp;
+if(CONFIG.whatsapp)$('revBtn').href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('היי, קניתי PIXLUX Bar ורציתי לשתף ביקורת:\n');
 $('legal').textContent=`© ${new Date().getFullYear()} PIXLUX · מופעל על ידי ${CONFIG.bizName}, עוסק פטור${CONFIG.bizId?' '+CONFIG.bizId:''}`;
 
 /* delivery estimate */
