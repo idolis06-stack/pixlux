@@ -344,7 +344,7 @@ const sendOrder=async()=>{
   const buy=cart.map(l=>{const s=SUP[l.id];return `${s.v} × ${s.n*l.q}`}).join('\n');
   const lines=cart.map(l=>{const p=P.find(x=>x.id===l.id);return `${p.name} × ${l.q} = ${fmt(pr(p)*l.q)}`}).join('\n');
   const body={_subject:`הזמנה חדשה ${order.id} – ${fmt(t)}`,_template:'box',_captcha:'false',
-    'מספר הזמנה':order.id,'סה״כ לתשלום (לבדוק שהגיע ב-PayPal)':fmt(t),'מה הלקוח הזמין':lines,
+    'מספר הזמנה':order.id,'סה״כ לתשלום (לחפש ב-PayPal לפי שם הלקוח או המייל והסכום)':fmt(t),'מה הלקוח הזמין':lines,
     'להזמין אצל הספק (FEICAN)':buy,'קישור לספק':CONFIG.supplierUrl,
     'Contact name':order.name,'Mobile':order.phone,'Street':order.street,'Apartment':order.apt||'-','City':order.city,'ZIP':order.zip,'Country':'Israel',
     'מייל הלקוח':order.email,'הערות לשליח':order.note||'-'};
@@ -385,7 +385,7 @@ const render=()=>{
     let o='';
     if(CONFIG.paypalMe)o+=`<a class="btn" id="ppBtn" href="https://paypal.me/${CONFIG.paypalMe}/${t}ILS" target="_blank" rel="noopener">תשלום ב-PayPal · ${fmt(t)}</a>`;
     if(!o)o='<p class="note">אמצעי התשלום יחוברו לפני ההשקה.</p>';
-    body.innerHTML=`<h3>כמעט סיימנו</h3><div class="oid">מספר הזמנה: <b>${order.id}</b></div><p class="note">${items}<br>${order.name}, ${order.street}${order.apt?' '+order.apt:''}, ${order.city} ${order.zip}</p><div class="paynote"><b>חשוב:</b> בעמוד של PayPal כתבו בשדה ההערה את מספר ההזמנה <b>${order.id}</b>, כדי שנדע לשייך את התשלום.</div><div style="display:grid;gap:10px">${o}</div><p class="note" id="sendState">${order.sent?'פרטי ההזמנה התקבלו אצלנו.':'שולחים את פרטי ההזמנה…'}</p><p class="note">אחרי התשלום נשלח אישור למייל ${order.email}, ומספר מעקב כשהחבילה יוצאת.</p>`;
+    body.innerHTML=`<h3>כמעט סיימנו</h3><div class="oid">מספר הזמנה: <b>${order.id}</b></div><p class="note">${items}<br>${order.name}, ${order.street}${order.apt?' '+order.apt:''}, ${order.city} ${order.zip}</p><div style="display:grid;gap:10px">${o}</div><p class="note" id="sendState">${order.sent?'פרטי ההזמנה התקבלו אצלנו.':'שולחים את פרטי ההזמנה…'}</p><p class="note">אחרי התשלום נשלח אישור למייל ${order.email}, ומספר מעקב כשהחבילה יוצאת.</p>`;
     foot.innerHTML=`<div class="tot"><span>לתשלום</span><span>${fmt(t)}</span></div><button class="btn alt" id="back2">חזרה לפרטים</button>`;
     $('back2').onclick=()=>{step='form';render()};
   }
