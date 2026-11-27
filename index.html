@@ -53,6 +53,7 @@ nav a{text-decoration:none;color:#333}nav a:hover{text-decoration:underline}
 .sale:empty{display:none}
 .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}.quotes blockquote{margin:0;background:var(--soft);border-radius:8px;padding:16px}.quotes cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--mute)}
 @media(max-width:720px){.quotes{grid-template-columns:minmax(0,1fr)}}
+.oid{background:var(--soft);border-radius:6px;padding:10px 12px;font-size:15px}.paynote{border:1px solid #e8c36a;background:#fff8e6;border-radius:6px;padding:10px 12px;font-size:14px}
 .rated{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}.rated b{color:var(--ink)}.stars{color:#e8a200;letter-spacing:1px}
 .stock{color:var(--ok);font-size:15px;margin-top:10px;display:flex;align-items:center;gap:6px}
 .stock::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
@@ -153,7 +154,7 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
         <button class="btn" id="add">הוספה לסל</button>
       </div>
       <div class="eta" id="eta"></div>
-      <p class="pays">תשלום מאובטח בכרטיס אשראי, ביט או PayPal · קבלה נשלחת במייל</p>
+      <p class="pays">תשלום מאובטח דרך PayPal · קבלה נשלחת במייל</p>
       <div class="acc">
         <details open><summary>תיאור</summary><div><p>פס תאורה שנתלה על החלק העליון של המסך ומאיר את השולחן והמקלדת. האור יוצא בזווית כלפי מטה, כך שהוא לא משתקף במסך ולא מסנוור. בגב הפס יש תאורת RGB שמאירה את הקיר מאחורי המסך.</p><p style="margin-top:8px">מתחבר ב-USB למחשב או לכל מטען טלפון. ההתקנה לוקחת פחות מדקה ולא דורשת כלים.</p></div></details>
         <details><summary>מפרט טכני</summary><div><table class="spec" id="spec"></table></div></details>
@@ -214,7 +215,7 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
     <div><h3>PIXLUX</h3><p>תאורה לסטאפ שלך.</p><p style="margin-top:6px">@pixlux.il</p></div>
     <div><h3>צור קשר</h3><p id="contactTxt"></p></div>
     <div><h3>מידע</h3><a href="#policy">משלוחים והחזרות</a><a href="#faq">שאלות נפוצות</a><a href="#terms">תקנון ומדיניות פרטיות</a><a href="#a11y">הצהרת נגישות</a></div>
-    <div><h3>תשלום</h3><p>כרטיס אשראי · ביט · PayPal</p></div>
+    <div><h3>תשלום</h3><p>PayPal</p></div>
   </div>
   <details id="terms" style="margin-top:20px"><summary>תקנון ומדיניות פרטיות</summary><div><p>הרכישה באתר כפופה לחוק הגנת הצרכן. פרטים שתמסרו בהזמנה (שם, טלפון, מייל וכתובת) משמשים רק לטיפול בהזמנה, למשלוח ולשליחת קבלה, ולא יועברו לגורם אחר מלבד חברת המשלוחים. המחירים באתר כוללים משלוח. במקרה של טעות בולטת במחיר, נעדכן אתכם לפני חיוב.</p></div></details>
   <details id="a11y"><summary>הצהרת נגישות</summary><div><p>האתר נבנה כך שיהיה קריא בכל גודל מסך, ניתן לניווט במקלדת, ובצבעים עם ניגודיות גבוהה. נתקלתם בבעיית נגישות? כתבו לנו ונטפל בה.</p></div></details>
@@ -235,7 +236,9 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
 {
 /* ===== הגדרות – למלא לפני ההשקה ===== */
 const CONFIG={
-  paypalMe:'',                        /* שם המשתמש ב-PayPal.me */
+  paypalMe:'',
+  orderEmail:'',                      /* לכאן יגיעו פרטי ההזמנות (דרך formsubmit.co) */
+  supplierUrl:'https://he.aliexpress.com/item/1005009582350684.html',                        /* שם המשתמש ב-PayPal.me */
   growLinks:{basic:'',pro:'',pair:''},/* קישורי תשלום מ-Grow לכל דגם */
   whatsapp:'',                        /* למשל 9725XXXXXXXX */
   phoneDisplay:'',                    /* למשל 05X-XXXXXXX */
@@ -335,6 +338,23 @@ const save=()=>{try{localStorage.setItem('ziv-cart',JSON.stringify(cart))}catch(
 cart=cart.filter(l=>P.some(p=>p.id===l.id));
 const total=()=>cart.reduce((s,l)=>s+pr(P.find(p=>p.id===l.id))*l.q,0);
 const count=()=>cart.reduce((s,l)=>s+l.q,0);
+const SUP={basic:{v:'40cm With RGB',n:1},xl:{v:'44cm With RGB',n:1},pair:{v:'40cm With RGB',n:2}};
+const sendOrder=async()=>{
+  const t=total();
+  const buy=cart.map(l=>{const s=SUP[l.id];return `${s.v} × ${s.n*l.q}`}).join('\n');
+  const lines=cart.map(l=>{const p=P.find(x=>x.id===l.id);return `${p.name} × ${l.q} = ${fmt(pr(p)*l.q)}`}).join('\n');
+  const body={_subject:`הזמנה חדשה ${order.id} – ${fmt(t)}`,_template:'box',_captcha:'false',
+    'מספר הזמנה':order.id,'סה״כ לתשלום (לבדוק שהגיע ב-PayPal)':fmt(t),'מה הלקוח הזמין':lines,
+    'להזמין אצל הספק (FEICAN)':buy,'קישור לספק':CONFIG.supplierUrl,
+    'Contact name':order.name,'Mobile':order.phone,'Street':order.street,'Apartment':order.apt||'-','City':order.city,'ZIP':order.zip,'Country':'Israel',
+    'מייל הלקוח':order.email,'הערות לשליח':order.note||'-'};
+  try{
+    if(!CONFIG.orderEmail)throw 0;
+    const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.orderEmail,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+    if(!r.ok)throw 0;order.sent=true;
+    if($('sendState'))$('sendState').textContent='פרטי ההזמנה התקבלו אצלנו.';
+  }catch(e){if($('sendState'))$('sendState').textContent=CONFIG.orderEmail?'לא הצלחנו לשלוח את פרטי ההזמנה. אחרי התשלום, כתבו לנו ל-'+CONFIG.orderEmail+' עם מספר ההזמנה.':''}
+};
 let step='cart',order={};
 const render=()=>{
   $('cartCount').textContent=count();
@@ -345,26 +365,27 @@ const render=()=>{
     foot.innerHTML=`<div class="tot"><span>סה״כ</span><span>${fmt(total())}</span></div><button class="btn" id="toCheck">לתשלום</button>`;
     $('toCheck').onclick=()=>{step='form';render()};
   }else if(step==='form'){
-    body.innerHTML=`<h3>פרטים למשלוח</h3><form class="form" id="f" novalidate><label for="fn">שם מלא<input id="fn" autocomplete="name"></label><label for="fp">טלפון<input id="fp" type="tel" inputmode="tel" autocomplete="tel"></label><label for="fe">מייל (לקבלה)<input id="fe" type="email" autocomplete="email"></label><label for="fa">רחוב ומספר בית<input id="fa" autocomplete="street-address"></label><label for="fc">עיר<input id="fc" autocomplete="address-level2"></label><label for="fo">הערות לשליח (לא חובה)<textarea id="fo" rows="2"></textarea></label><p class="err" id="ferr" role="alert"></p></form>`;
+    body.innerHTML=`<h3>פרטים למשלוח</h3><form class="form" id="f" novalidate><label for="fn">שם מלא<input id="fn" autocomplete="name"></label><label for="fp">טלפון נייד<input id="fp" type="tel" inputmode="tel" autocomplete="tel"></label><label for="fe">מייל (לאישור הזמנה ומספר מעקב)<input id="fe" type="email" autocomplete="email"></label><label for="fa">רחוב ומספר בית<input id="fa" autocomplete="address-line1"></label><label for="fa2">דירה / קומה (לא חובה)<input id="fa2" autocomplete="address-line2"></label><label for="fc">עיר<input id="fc" autocomplete="address-level2"></label><label for="fz">מיקוד (7 ספרות)<input id="fz" inputmode="numeric" autocomplete="postal-code" maxlength="7"></label><label for="fo">הערות לשליח (לא חובה)<textarea id="fo" rows="2"></textarea></label><p class="err" id="ferr" role="alert"></p></form>`;
+    try{const sv=JSON.parse(localStorage.getItem('pixlux-addr')||'{}');for(const k in sv)if($(k))$(k).value=sv[k]}catch(e){}
     foot.innerHTML=`<div class="tot"><span>לתשלום</span><span>${fmt(total())}</span></div><button class="btn" id="toPay">המשך לתשלום</button><button class="btn alt" id="back">חזרה לסל</button>`;
     $('back').onclick=()=>{step='cart';render()};
     $('toPay').onclick=()=>{
       const v=i=>$(i).value.trim();
-      if(!v('fn')||!v('fa')||!v('fc')){$('ferr').textContent='נא למלא שם, כתובת ועיר.';return}
+      if(!v('fn')||!v('fa')||!v('fc')){$('ferr').textContent='נא למלא שם, רחוב ועיר.';return}
       if(!/^0\d{8,9}$|^\+?972\d{8,9}$/.test(v('fp').replace(/[\s-]/g,''))){$('ferr').textContent='נא לבדוק את מספר הטלפון.';return}
       if(!/^\S+@\S+\.\S+$/.test(v('fe'))){$('ferr').textContent='נא לבדוק את כתובת המייל.';return}
-      order={name:v('fn'),phone:v('fp'),email:v('fe'),addr:v('fa')+', '+v('fc'),note:v('fo')};step='pay';render();
+      if(!/^\d{7}$/.test(v('fz'))){$('ferr').textContent='נא למלא מיקוד בן 7 ספרות.';return}
+      try{localStorage.setItem('pixlux-addr',JSON.stringify({fn:v('fn'),fp:v('fp'),fe:v('fe'),fa:v('fa'),fa2:v('fa2'),fc:v('fc'),fz:v('fz')}))}catch(e){}
+      const d=new Date(),id='PX-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+      order={id,name:v('fn'),phone:v('fp'),email:v('fe'),street:v('fa'),apt:v('fa2'),city:v('fc'),zip:v('fz'),note:v('fo'),sent:false};
+      step='pay';render();sendOrder();
     };
   }else{
     const t=total(),items=cart.map(l=>`${P.find(p=>p.id===l.id).name} ×${l.q}`).join(', ');
-    const msg=encodeURIComponent(`הזמנה חדשה – PIXLUX\n${items}\nסה״כ ${fmt(t)}\n${order.name} · ${order.phone} · ${order.email}\n${order.addr}${order.note?'\n'+order.note:''}`);
     let o='';
-    const single=cart.length===1&&cart[0].q===1&&CONFIG.growLinks[cart[0].id];
-    if(single)o+=`<a class="btn" href="${CONFIG.growLinks[cart[0].id]}">תשלום באשראי או ביט</a>`;
-    if(CONFIG.paypalMe)o+=`<a class="btn${single?' alt':''}" href="https://paypal.me/${CONFIG.paypalMe}/${t}ILS">תשלום ב-PayPal</a>`;
-    if(CONFIG.whatsapp)o+=`<a class="btn alt" href="https://wa.me/${CONFIG.whatsapp}?text=${msg}">שליחת ההזמנה בוואטסאפ</a>`;
+    if(CONFIG.paypalMe)o+=`<a class="btn" id="ppBtn" href="https://paypal.me/${CONFIG.paypalMe}/${t}ILS" target="_blank" rel="noopener">תשלום ב-PayPal · ${fmt(t)}</a>`;
     if(!o)o='<p class="note">אמצעי התשלום יחוברו לפני ההשקה.</p>';
-    body.innerHTML=`<h3>סיכום הזמנה</h3><p class="note">${items}<br>${order.name}, ${order.addr}</p><div style="display:grid;gap:10px">${o}</div><p class="note">אחרי התשלום נשלח אישור וקבלה ל-${order.email}.</p>`;
+    body.innerHTML=`<h3>כמעט סיימנו</h3><div class="oid">מספר הזמנה: <b>${order.id}</b></div><p class="note">${items}<br>${order.name}, ${order.street}${order.apt?' '+order.apt:''}, ${order.city} ${order.zip}</p><div class="paynote"><b>חשוב:</b> בעמוד של PayPal כתבו בשדה ההערה את מספר ההזמנה <b>${order.id}</b>, כדי שנדע לשייך את התשלום.</div><div style="display:grid;gap:10px">${o}</div><p class="note" id="sendState">${order.sent?'פרטי ההזמנה התקבלו אצלנו.':'שולחים את פרטי ההזמנה…'}</p><p class="note">אחרי התשלום נשלח אישור למייל ${order.email}, ומספר מעקב כשהחבילה יוצאת.</p>`;
     foot.innerHTML=`<div class="tot"><span>לתשלום</span><span>${fmt(t)}</span></div><button class="btn alt" id="back2">חזרה לפרטים</button>`;
     $('back2').onclick=()=>{step='form';render()};
   }
