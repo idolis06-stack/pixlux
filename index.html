@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIXLUX – תאורה לסטאפ</title>
+<meta name="description" content="PIXLUX Bar – פס תאורה למסך מחשב עם RGB אחורי. אור על השולחן בלי השתקפות במסך. משלוח חינם לכל הארץ, אחריות 12 חודשים.">
+<meta property="og:title" content="PIXLUX Bar – פס תאורה למסך עם RGB אחורי">
+<meta property="og:description" content="אור נקי על השולחן, צבע מאחורי המסך. משלוח חינם לכל הארץ.">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='800' font-size='18' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE an ordinary, well-run Israeli online shop: plain, factual, nothing showy
+   IDEA a standard product page, like a good Shopify store: gallery, price, options, policies
+   PICTURE studio-style product renders in a gallery, swappable for real photos
+   COLOUR white, black #111, light grey #f5f5f5, one green for availability
+   TYPE Rubik for the wordmark only, Assistant for everything else
+   LAYOUT laptop: gallery right, buy box left; phone: gallery, then buy box */
+:root{--bg:#fff;--ink:#111;--mute:#666;--line:#e5e5e5;--soft:#f5f5f5;--ok:#1f7a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:700}
+.tag{color:var(--mute);margin-top:6px;font-size:17px}
+h1{font-size:clamp(26px,3vw,32px)}
+h2{font-size:24px}
+h3{font-size:17px}
+p{margin:0}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.top{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:7px 16px}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+.hbar{display:flex;align-items:center;gap:24px;min-height:64px}
+.logo{font:800 22px Rubik,Assistant,sans-serif;text-decoration:none;letter-spacing:.08em;direction:ltr}
+nav{display:flex;gap:20px;font-size:15px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#333}nav a:hover{text-decoration:underline}
+.cartBtn{margin-inline-start:auto;min-height:44px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cartBtn b{background:var(--ink);color:#fff;border-radius:10px;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center}
+.crumbs{font-size:13px;color:var(--mute);padding-block:14px}
+.pdp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-bottom:40px}
+.main{position:relative;aspect-ratio:1/1;background:var(--soft);border-radius:8px;overflow:hidden}
+.main svg,.main img{width:100%;height:100%;display:block;object-fit:cover}
+.render{position:absolute;bottom:10px;inset-inline-start:10px;font-size:12px;color:#777;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:4px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.thumbs button{aspect-ratio:1/1;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:var(--soft);cursor:pointer}
+.thumbs button[aria-current=true]{border-color:var(--ink)}
+.thumbs svg,.thumbs img{width:100%;height:100%;display:block;object-fit:cover}
+.price{font-size:26px;font-weight:700;margin-top:8px}
+.vat{font-size:13px;color:var(--mute)}
+.sale{font-size:15px;color:#b3261e;font-weight:600}
+.sale:empty{display:none}
+.stock{color:var(--ok);font-size:15px;margin-top:10px;display:flex;align-items:center;gap:6px}
+.stock::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.lbl{font-weight:700;margin:20px 0 8px;font-size:15px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;border:1px solid #ccc;border-radius:6px;padding:12px 14px;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--ink);flex:none}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.opt span{flex:1}
+.opt small{display:block;color:var(--mute);font-size:14px}
+.opt .pr{flex:none;font-weight:700;white-space:nowrap}
+.buyRow{display:flex;gap:10px;margin-top:18px}
+.qty{display:flex;align-items:center;border:1px solid #ccc;border-radius:6px}
+.qty button{width:40px;height:48px;border:0;background:none;font-size:18px;cursor:pointer}
+.qty b{min-width:28px;text-align:center}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #2f6fdf;outline-offset:2px}
+.eta{background:var(--soft);border-radius:6px;padding:12px 14px;margin-top:14px;font-size:15px;display:grid;gap:4px}
+.eta b{white-space:nowrap}
+.pays{font-size:13px;color:var(--mute);margin-top:12px}
+.acc{margin-top:20px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details>div{padding-bottom:14px;color:#333}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec td:first-child{color:var(--mute);width:42%}
+ul{margin:0;padding-inline-start:20px}
+.band{padding-block:44px;border-top:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}
+.feat svg{width:32px;height:32px;stroke:var(--ink);fill:none;stroke-width:1.6;margin-bottom:8px}
+.feat p{color:var(--mute);font-size:15px}
+.cmpWrap{overflow-x:auto;margin-top:18px}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:10px;border-bottom:1px solid var(--line);text-align:start}
+.cmp th{background:var(--soft);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.faq details summary{font-weight:600}
+.reviews{background:var(--soft);border-radius:8px;padding:20px;color:var(--mute)}
+footer{background:var(--soft);border-top:1px solid var(--line);font-size:14px;color:#444;padding-block:36px}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+footer h3{font-size:15px;margin-bottom:8px;color:var(--ink)}
+footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-decoration:underline}
+.legal{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+.wa{position:fixed;bottom:18px;left:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.wa svg{width:30px;height:30px;fill:#fff}
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.on{display:block}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.box{position:absolute;inset-block:0;left:0;width:min(420px,100%);background:#fff;display:flex;flex-direction:column}
+.dHead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dBody{flex:1;overflow:auto;padding:16px 18px;display:grid;gap:14px;align-content:start}
+.dFoot{padding:16px 18px;border-top:1px solid var(--line);display:grid;gap:10px}
+.x{width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.line small{color:var(--mute)}
+.rm{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;padding:0;justify-self:start;min-height:30px;font-size:14px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:3px;font-size:14px}
+.form input,.form textarea{min-height:44px;padding:8px 10px;border:1px solid #bbb;border-radius:6px;font-size:16px}
+.err{color:#c0182b;font-size:14px;min-height:20px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.pdp,.two{grid-template-columns:minmax(0,1fr)}.feat,.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){nav{display:none}}
+@media(max-width:480px){.feat,.fcols{grid-template-columns:minmax(0,1fr)}.cmp{font-size:13px}.cmp th,.cmp td{padding:8px 6px}}
+</style>
+</head>
+<body>
+<div class="top"><span id="topTxt">משלוח חינם עד הבית לכל הארץ</span> <span id="cd" style="opacity:.8;white-space:nowrap"></span></div>
+<header><div class="wrap hbar">
+  <a class="logo" href="#top" aria-label="PIXLUX">PIXLUX</a>
+  <nav aria-label="ניווט"><a href="#top">תאורת מסך</a><a href="#about">מי אנחנו</a><a href="#faq">שאלות נפוצות</a><a href="#policy">משלוחים והחזרות</a><a href="#contact">צור קשר</a></nav>
+  <button class="cartBtn" id="openCart">סל קניות <b id="cartCount">0</b></button>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="crumbs">דף הבית / תאורה / תאורת מסך למחשב</div>
+  <section class="pdp">
+    <div>
+      <div class="main" id="main"></div>
+      <div class="thumbs" id="thumbs" aria-label="תמונות המוצר"></div>
+    </div>
+    <div>
+      <h1>PIXLUX Bar – פס תאורה למסך עם RGB אחורי</h1>
+      <p class="tag">אור נקי על השולחן, צבע מאחורי המסך.</p>
+      <div class="price" id="price"></div>
+      <div class="sale" id="saleNote"></div>
+      <div class="vat">המחיר כולל משלוח</div>
+      <div class="stock">במלאי, נשלח תוך 1–2 ימי עסקים</div>
+      <div class="lbl">דגם</div>
+      <div class="opts" id="opts" role="radiogroup" aria-label="דגם"></div>
+      <div class="buyRow">
+        <div class="qty"><button id="qPlus" aria-label="הוספה">+</button><b id="qVal">1</b><button id="qMinus" aria-label="הפחתה">−</button></div>
+        <button class="btn" id="add">הוספה לסל</button>
+      </div>
+      <div class="eta" id="eta"></div>
+      <p class="pays">תשלום מאובטח בכרטיס אשראי, ביט או PayPal · קבלה נשלחת במייל</p>
+      <div class="acc">
+        <details open><summary>תיאור</summary><div><p>פס תאורה שנתלה על החלק העליון של המסך ומאיר את השולחן והמקלדת. האור יוצא בזווית כלפי מטה, כך שהוא לא משתקף במסך ולא מסנוור. בגב הפס יש תאורת RGB שמאירה את הקיר מאחורי המסך.</p><p style="margin-top:8px">מתחבר ב-USB למחשב או לכל מטען טלפון. ההתקנה לוקחת פחות מדקה ולא דורשת כלים.</p></div></details>
+        <details><summary>מפרט טכני</summary><div><table class="spec" id="spec"></table></div></details>
+        <details><summary>מה בקופסה</summary><div><ul id="box"></ul></div></details>
+        <details><summary>משלוח, החזרות ואחריות</summary><div id="shipTxt"></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="band"><div class="wrap">
+  <h2>למה PIXLUX Bar</h2>
+  <div class="feat">
+    <div><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="15" rx="1.5"/><path d="M8 5h16M12 5l-5 22M20 5l5 22"/></svg><h3>בלי השתקפות</h3><p>האור מכוון לשולחן, לא למסך.</p></div>
+    <div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M7 25l3-3M22 10l3-3"/></svg><h3>גוון ועוצמה</h3><p>מאור חם לאור לבן, עם עמעום רציף.</p></div>
+    <div><svg viewBox="0 0 32 32"><rect x="5" y="20" width="22" height="5" rx="1"/><path d="M5 20l3-9h16l3 9"/></svg><h3>שולחן פנוי</h3><p>בלי בסיס ובלי זרוע על השולחן.</p></div>
+    <div><svg viewBox="0 0 32 32"><rect x="6" y="9" width="20" height="13" rx="1.5"/><path d="M3 26c4-3 8-4 13-4s9 1 13 4"/></svg><h3>תאורה אחורית</h3><p>RGB מאחורי המסך, לערב ולמשחק.</p></div>
+  </div>
+  <div class="cmpWrap"><table class="cmp">
+    <thead><tr><th></th><th>Bar</th><th>Bar XL</th><th>Bar Duo</th></tr></thead>
+    <tbody id="cmp"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap two">
+  <div>
+    <h2>מי אנחנו</h2>
+    <p style="margin-top:12px">PIXLUX הוא מותג ישראלי קטן של תאורה לסטאפ: לשולחן העבודה, לחדר הגיימינג ולפינת הלימודים. התחלנו מהפס למסך, ובקרוב יגיעו עוד מוצרי LED ו-RGB. כל הזמנה מטופלת ידנית, ואם משהו לא בסדר, מדברים עם בן אדם בוואטסאפ ולא עם בוט.</p>
+  </div>
+  <div>
+    <h2>ביקורות</h2>
+    <div class="reviews" style="margin-top:12px">עדיין אין ביקורות על המוצר. קניתם? נשמח לשמוע מה דעתכם בוואטסאפ.</div>
+  </div>
+</div></section>
+
+<section class="band faq" id="faq"><div class="wrap" style="max-width:820px;margin-inline:auto">
+  <h2 style="margin-bottom:8px">שאלות נפוצות</h2>
+  <div id="faqList"></div>
+</div></section>
+
+<section class="band" id="policy"><div class="wrap two">
+  <div><h2>משלוחים</h2><p style="margin-top:10px" id="polShip"></p></div>
+  <div><h2>ביטולים והחזרות</h2><p style="margin-top:10px">אפשר לבטל עסקה תוך 14 יום מיום קבלת המוצר, לפי חוק הגנת הצרכן. המוצר צריך לחזור באריזה המקורית ובלי נזק. ההחזר יינתן באמצעי התשלום המקורי, בניכוי דמי ביטול של 5% או 100 ₪, הנמוך מביניהם, כקבוע בחוק. במוצר פגום ההחלפה או ההחזר מלאים, על חשבוננו.</p></div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div class="fcols">
+    <div><h3>PIXLUX</h3><p>תאורה לסטאפ שלך.</p><p style="margin-top:6px">@pixlux.il</p></div>
+    <div><h3>צור קשר</h3><p id="contactTxt"></p></div>
+    <div><h3>מידע</h3><a href="#policy">משלוחים והחזרות</a><a href="#faq">שאלות נפוצות</a><a href="#terms">תקנון ומדיניות פרטיות</a><a href="#a11y">הצהרת נגישות</a></div>
+    <div><h3>תשלום</h3><p>כרטיס אשראי · ביט · PayPal</p></div>
+  </div>
+  <details id="terms" style="margin-top:20px"><summary>תקנון ומדיניות פרטיות</summary><div><p>הרכישה באתר כפופה לחוק הגנת הצרכן. פרטים שתמסרו בהזמנה (שם, טלפון, מייל וכתובת) משמשים רק לטיפול בהזמנה, למשלוח ולשליחת קבלה, ולא יועברו לגורם אחר מלבד חברת המשלוחים. המחירים באתר כוללים משלוח. במקרה של טעות בולטת במחיר, נעדכן אתכם לפני חיוב.</p></div></details>
+  <details id="a11y"><summary>הצהרת נגישות</summary><div><p>האתר נבנה כך שיהיה קריא בכל גודל מסך, ניתן לניווט במקלדת, ובצבעים עם ניגודיות גבוהה. נתקלתם בבעיית נגישות? כתבו לנו ונטפל בה.</p></div></details>
+  <div class="legal" id="legal"></div>
+</div></footer>
+
+<a class="wa" id="wa" href="#contact" aria-label="שיחה בוואטסאפ"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg></a>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="shade" id="shade"></div>
+  <div class="box">
+    <div class="dHead"><h3 id="dTitle">סל קניות</h3><button class="x" id="closeCart" aria-label="סגירה">✕</button></div>
+    <div class="dBody" id="dBody"></div>
+    <div class="dFoot" id="dFoot"></div>
+  </div>
+</div>
+
+<script>
+{
+/* ===== הגדרות – למלא לפני ההשקה ===== */
+const CONFIG={
+  paypalMe:'',                        /* שם המשתמש ב-PayPal.me */
+  growLinks:{basic:'',pro:'',pair:''},/* קישורי תשלום מ-Grow לכל דגם */
+  whatsapp:'',                        /* למשל 9725XXXXXXXX */
+  phoneDisplay:'',                    /* למשל 05X-XXXXXXX */
+  email:'',
+  bizName:'Lis',
+  bizId:'',                           /* מספר עוסק פטור */
+  shipMin:7,shipMax:15,               /* ימי עסקים */
+  warrantyMonths:12,
+  images:[],                          /* תמונות אמיתיות: ['img/1.jpg','img/2.jpg',...] – מחליפות את ההדמיות */
+  sale:{name:'בלאק פריידיי',end:'2026-11-30T23:59:59+02:00'} /* אחרי התאריך המחירים חוזרים לרגילים אוטומטית */
+};
+const P=[
+  {id:'basic',name:'PIXLUX Bar',sub:'40 ס"מ, למסכים עד 27 אינץ׳',price:129,sale:109},
+  {id:'xl',name:'PIXLUX Bar XL',sub:'44 ס"מ, למסכים גדולים ומעוקלים',price:149,sale:129},
+  {id:'pair',name:'PIXLUX Bar Duo',sub:'שני פסים של 40 ס"מ, לשני מסכים',price:229,sale:189}
+];
+const saleOn=()=>Date.now()<new Date(CONFIG.sale.end).getTime();
+const pr=p=>saleOn()?p.sale:p.price;
+const SPEC=[['אורך','40 ס"מ (Bar) או 44 ס"מ (Bar XL)'],['אור קדמי','3 גוונים: חם, ניטרלי וקר, עמעום רציף'],['תאורה אחורית','RGB, כמה צבעים ומצבים'],['חיבור','USB, 5V'],['התאמה','מסך שטוח ומעוקל, עם מדבקה לייצוב'],['שליטה','מגע בצד הפס'],['אחריות',CONFIG.warrantyMonths+' חודשים']];
+const BOX=['פס תאורה עם תפסן למסך','כבל USB','מדבקה דו-צדדית לייצוב (לא חובה)','מדריך התקנה בעברית'];
+const CMP=[['אורך','40 ס"מ','44 ס"מ','2 × 40 ס"מ'],['מתאים ל','מסך עד 27 אינץ׳','מסך גדול או מעוקל','עמדה עם שני מסכים'],['תאורה אחורית RGB','✓','✓','✓'],['שליטה במגע','✓','✓','✓']];
+const FAQ=[
+  ['זה יתאים למסך שלי?','PIXLUX Bar מתאים לרוב המסכים השטוחים והמעוקלים. מסך עם גב מעוגל ובולט מאוד, מסך שתלוי צמוד לקיר או מחשב נייד עלולים לא להתאים. לא בטוחים? שלחו לנו בוואטסאפ תמונה של המסך מהצד.'],
+  ['איך מתקינים?','מניחים את התפסן על החלק העליון של המסך ומחברים את הכבל למחשב או למטען. בלי ברגים ובלי כלים.'],
+  ['אפשר לחבר למטען טלפון ולא למחשב?','כן, כל מטען USB רגיל מתאים.'],
+  ['כמה זמן לוקח המשלוח?','בין '+CONFIG.shipMin+' ל-'+CONFIG.shipMax+' ימי עסקים. אחרי שליחת ההזמנה תקבלו מספר מעקב.'],
+  ['מה ההבדל בין Bar ל-Bar XL?','התאורה זהה. Bar XL ארוך יותר (44 ס"מ) ומאיר שטח רחב יותר, ולכן מתאים למסך של 32 אינץ׳ ומעלה או למסך מעוקל רחב.'],
+  ['עד מתי המבצע?','מחירי הבלאק פריידיי בתוקף עד 30.11 בחצות. מ-1.12 המחירים חוזרים לרגילים.'],
+  ['מקבלים קבלה?','כן. קבלה נשלחת למייל אחרי התשלום.']
+];
+const fmt=n=>'₪'+n;
+const $=id=>document.getElementById(id);
+
+/* ---- product renders (studio style) ---- */
+const defs=`<defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset="1" stop-color="#dcdcdc"/></linearGradient><linearGradient id="al" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5d63"/><stop offset=".35" stop-color="#2b2d31"/><stop offset=".7" stop-color="#1b1c1f"/><stop offset="1" stop-color="#3a3c41"/></linearGradient><linearGradient id="led" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff2d9" stop-opacity=".6"/><stop offset=".5" stop-color="#fffaf0"/><stop offset="1" stop-color="#fff2d9" stop-opacity=".6"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff3dc" stop-opacity="0"/></linearGradient><radialGradient id="rgb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6d5cff" stop-opacity=".75"/><stop offset=".55" stop-color="#ff4f8b" stop-opacity=".35"/><stop offset="1" stop-color="#ff4f8b" stop-opacity="0"/></radialGradient><filter id="bl"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+const R=[
+ /* 1: product alone */
+ `<svg viewBox="0 0 600 600">${defs}<rect width="600" height="600" fill="url(#st)"/><ellipse cx="300" cy="352" rx="250" ry="10" fill="#000" opacity=".18" filter="url(#bl)"/><rect x="60" y="300" width="480" height="30" rx="15" fill="url(#al)"/><rect x="72" y="326" width="456" height="5" rx="2.5" fill="url(#led)"/><path d="M280 330h40l6 26h-52z" fill="#232427"/><path d="M274 356h52v8h-52z" fill="#2d2f33"/><circle cx="500" cy="315" r="3" fill="#8b8e95"/><circle cx="486" cy="315" r="3" fill="#8b8e95"/><path d="M300 364c0 40-60 50-120 70" stroke="#2a2b2e" stroke-width="5" fill="none"/></svg>`,
+ /* 2: on monitor, front, light on desk */
+ `<svg viewBox="0 0 600 600">${defs}<rect width="600" height="600" fill="#2a2b30"/><rect y="400" width="600" height="200" fill="#3a3632"/><path d="M150 118h300l130 290H20z" fill="url(#beam)"/><ellipse cx="300" cy="440" rx="250" ry="50" fill="#fff1d6" opacity=".22" filter="url(#bl)"/><rect x="90" y="120" width="420" height="250" rx="8" fill="#141518"/><rect x="100" y="130" width="400" height="230" fill="#20242d"/><rect x="280" y="370" width="40" height="40" fill="#1b1c1f"/><rect x="230" y="404" width="140" height="10" rx="3" fill="#1b1c1f"/><rect x="140" y="98" width="320" height="18" rx="9" fill="url(#al)"/><rect x="148" y="113" width="304" height="4" rx="2" fill="url(#led)"/><path d="M290 116h20v14h-20z" fill="#1b1c1f"/><path d="M175 462h250l14 30H161z" fill="#1c1d21"/><path d="M175 462h250l2 4H173z" fill="#55585f"/></svg>`,
+ /* 3: back view RGB */
+ `<svg viewBox="0 0 600 600">${defs}<rect width="600" height="600" fill="#1b1c21"/><ellipse cx="300" cy="200" rx="290" ry="200" fill="url(#rgb)"/><rect y="420" width="600" height="180" fill="#26242a"/><rect x="90" y="140" width="420" height="250" rx="8" fill="#0f1013"/><rect x="290" y="390" width="20" height="40" fill="#0f1013"/><rect x="140" y="118" width="320" height="18" rx="9" fill="url(#al)"/><path d="M290 136h20v22h-20z" fill="#0f1013"/></svg>`,
+ /* 4: touch controls close-up */
+ `<svg viewBox="0 0 600 600">${defs}<rect width="600" height="600" fill="url(#st)"/><ellipse cx="300" cy="372" rx="320" ry="14" fill="#000" opacity=".18" filter="url(#bl)"/><rect x="-40" y="260" width="560" height="90" rx="45" fill="url(#al)"/><rect x="-30" y="340" width="540" height="8" rx="4" fill="url(#led)"/><circle cx="440" cy="305" r="12" fill="none" stroke="#9a9da4" stroke-width="3"/><path d="M440 295v10" stroke="#9a9da4" stroke-width="3" stroke-linecap="round"/><circle cx="385" cy="305" r="12" fill="none" stroke="#9a9da4" stroke-width="3"/><path d="M379 305h12" stroke="#9a9da4" stroke-width="3"/><circle cx="330" cy="305" r="7" fill="#7a6cff"/><circle cx="330" cy="305" r="12" fill="none" stroke="#9a9da4" stroke-width="3"/></svg>`
+];
+const imgs=CONFIG.images.length?CONFIG.images.map(s=>`<img src="${s}" alt="">`):R;
+let cur=0;
+const show=i=>{cur=i;$('main').innerHTML=imgs[i]+(CONFIG.images.length?'':'<span class="render">הדמיה</span>');$('thumbs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
+$('thumbs').innerHTML=imgs.map((s,i)=>`<button data-i="${i}" aria-label="תמונה ${i+1}">${s.replace(/id="/g,'id="t'+i).replace(/url\(#/g,'url(#t'+i)}</button>`).join('');
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(0);
+
+/* ---- content ---- */
+let sel='basic',qty=1;
+$('opts').innerHTML=P.map(p=>`<label class="opt"><input type="radio" name="m" value="${p.id}" ${p.id===sel?'checked':''}><span><b>${p.name}</b><small>${p.sub}</small></span><span class="pr">${fmt(pr(p))}</span></label>`).join('');
+$('spec').innerHTML=SPEC.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join('');
+$('box').innerHTML=BOX.map(b=>`<li>${b}</li>`).join('');
+$('cmp').innerHTML=CMP.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+$('faqList').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join('');
+const shipLine=`משלוח חינם עד הבית לכל הארץ. ההזמנה נשלחת תוך 1–2 ימי עסקים ומגיעה תוך ${CONFIG.shipMin}–${CONFIG.shipMax} ימי עסקים. בכל הזמנה נשלח מספר מעקב.`;
+$('polShip').textContent=shipLine;
+$('shipTxt').innerHTML=`<p>${shipLine}</p><p style="margin-top:8px">ביטול עסקה תוך 14 יום מקבלת המוצר. אחריות ${CONFIG.warrantyMonths} חודשים על תקלות במוצר: פס תקול מוחלף בחדש.</p>`;
+const ct=[];
+if(CONFIG.whatsapp)ct.push(`וואטסאפ: <a href="https://wa.me/${CONFIG.whatsapp}" style="display:inline">${CONFIG.phoneDisplay||CONFIG.whatsapp}</a>`);
+if(CONFIG.email)ct.push('מייל: '+CONFIG.email);
+ct.push('מענה בימים א׳–ה׳');
+$('contactTxt').innerHTML=ct.join('<br>');
+if(CONFIG.whatsapp)$('wa').href='https://wa.me/'+CONFIG.whatsapp;
+$('legal').textContent=`© ${new Date().getFullYear()} PIXLUX · מופעל על ידי ${CONFIG.bizName}, עוסק פטור${CONFIG.bizId?' '+CONFIG.bizId:''}`;
+
+/* delivery estimate */
+const addBiz=(d,n)=>{d=new Date(d);while(n>0){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==5&&w!==6)n--}return d};
+const dm=d=>d.getDate()+'.'+(d.getMonth()+1);
+const now=new Date();
+$('eta').innerHTML=`<span>הזמנה היום תגיע בין <b>${dm(addBiz(now,CONFIG.shipMin))}</b> ל-<b>${dm(addBiz(now,CONFIG.shipMax))}</b></span><span class="note">משלוח חינם עם מספר מעקב</span>`;
+
+const upd=()=>{const p=P.find(x=>x.id===sel);$('qVal').textContent=qty;$('price').textContent=fmt(pr(p));$('saleNote').textContent=saleOn()?`מחיר ${CONFIG.sale.name} עד 30.11 · המחיר הרגיל: ${fmt(p.price)}`:''};
+/* sale bar + countdown */
+const tick=()=>{
+  if(!saleOn()){$('topTxt').textContent='משלוח חינם עד הבית לכל הארץ';$('cd').textContent='';return}
+  const ms=new Date(CONFIG.sale.end)-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  $('topTxt').textContent=`מבצע ${CONFIG.sale.name}: עד ₪40 הנחה על כל הדגמים · משלוח חינם`;
+  $('cd').textContent=`נגמר בעוד ${d} ימים, ${h} שעות ו-${m} דקות`;
+};
+tick();setInterval(()=>{const was=document.body.dataset.sale;tick();const now=String(saleOn());if(was&&was!==now)location.reload();document.body.dataset.sale=now},30000);
+$('opts').addEventListener('change',e=>{sel=e.target.value;upd()});
+$('qMinus').addEventListener('click',()=>{qty=Math.max(1,qty-1);upd()});
+$('qPlus').addEventListener('click',()=>{qty=Math.min(10,qty+1);upd()});
+upd();
+
+/* ---- cart ---- */
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('ziv-cart')||'[]')}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem('ziv-cart',JSON.stringify(cart))}catch(e){}};
+cart=cart.filter(l=>P.some(p=>p.id===l.id));
+const total=()=>cart.reduce((s,l)=>s+pr(P.find(p=>p.id===l.id))*l.q,0);
+const count=()=>cart.reduce((s,l)=>s+l.q,0);
+let step='cart',order={};
+const render=()=>{
+  $('cartCount').textContent=count();
+  const body=$('dBody'),foot=$('dFoot');
+  if(!cart.length){body.innerHTML='<p class="note" style="text-align:center;padding:40px 0">הסל ריק</p>';foot.innerHTML='<button class="btn" id="goBuy">חזרה לחנות</button>';$('goBuy').onclick=close;return}
+  if(step==='cart'){
+    body.innerHTML=cart.map((l,i)=>{const p=P.find(x=>x.id===l.id);return `<div class="line"><b>${p.name} × ${l.q}</b><b>${fmt(pr(p)*l.q)}</b><small>${p.sub}</small><span></span><button class="rm" data-i="${i}">הסרה</button></div>`}).join('')+`<div class="line"><span>משלוח</span><span>חינם</span></div>`;
+    foot.innerHTML=`<div class="tot"><span>סה״כ</span><span>${fmt(total())}</span></div><button class="btn" id="toCheck">לתשלום</button>`;
+    $('toCheck').onclick=()=>{step='form';render()};
+  }else if(step==='form'){
+    body.innerHTML=`<h3>פרטים למשלוח</h3><form class="form" id="f" novalidate><label for="fn">שם מלא<input id="fn" autocomplete="name"></label><label for="fp">טלפון<input id="fp" type="tel" inputmode="tel" autocomplete="tel"></label><label for="fe">מייל (לקבלה)<input id="fe" type="email" autocomplete="email"></label><label for="fa">רחוב ומספר בית<input id="fa" autocomplete="street-address"></label><label for="fc">עיר<input id="fc" autocomplete="address-level2"></label><label for="fo">הערות לשליח (לא חובה)<textarea id="fo" rows="2"></textarea></label><p class="err" id="ferr" role="alert"></p></form>`;
+    foot.innerHTML=`<div class="tot"><span>לתשלום</span><span>${fmt(total())}</span></div><button class="btn" id="toPay">המשך לתשלום</button><button class="btn alt" id="back">חזרה לסל</button>`;
+    $('back').onclick=()=>{step='cart';render()};
+    $('toPay').onclick=()=>{
+      const v=i=>$(i).value.trim();
+      if(!v('fn')||!v('fa')||!v('fc')){$('ferr').textContent='נא למלא שם, כתובת ועיר.';return}
+      if(!/^0\d{8,9}$|^\+?972\d{8,9}$/.test(v('fp').replace(/[\s-]/g,''))){$('ferr').textContent='נא לבדוק את מספר הטלפון.';return}
+      if(!/^\S+@\S+\.\S+$/.test(v('fe'))){$('ferr').textContent='נא לבדוק את כתובת המייל.';return}
+      order={name:v('fn'),phone:v('fp'),email:v('fe'),addr:v('fa')+', '+v('fc'),note:v('fo')};step='pay';render();
+    };
+  }else{
+    const t=total(),items=cart.map(l=>`${P.find(p=>p.id===l.id).name} ×${l.q}`).join(', ');
+    const msg=encodeURIComponent(`הזמנה חדשה – PIXLUX\n${items}\nסה״כ ${fmt(t)}\n${order.name} · ${order.phone} · ${order.email}\n${order.addr}${order.note?'\n'+order.note:''}`);
+    let o='';
+    const single=cart.length===1&&cart[0].q===1&&CONFIG.growLinks[cart[0].id];
+    if(single)o+=`<a class="btn" href="${CONFIG.growLinks[cart[0].id]}">תשלום באשראי או ביט</a>`;
+    if(CONFIG.paypalMe)o+=`<a class="btn${single?' alt':''}" href="https://paypal.me/${CONFIG.paypalMe}/${t}ILS">תשלום ב-PayPal</a>`;
+    if(CONFIG.whatsapp)o+=`<a class="btn alt" href="https://wa.me/${CONFIG.whatsapp}?text=${msg}">שליחת ההזמנה בוואטסאפ</a>`;
+    if(!o)o='<p class="note">אמצעי התשלום יחוברו לפני ההשקה.</p>';
+    body.innerHTML=`<h3>סיכום הזמנה</h3><p class="note">${items}<br>${order.name}, ${order.addr}</p><div style="display:grid;gap:10px">${o}</div><p class="note">אחרי התשלום נשלח אישור וקבלה ל-${order.email}.</p>`;
+    foot.innerHTML=`<div class="tot"><span>לתשלום</span><span>${fmt(t)}</span></div><button class="btn alt" id="back2">חזרה לפרטים</button>`;
+    $('back2').onclick=()=>{step='form';render()};
+  }
+};
+$('dBody').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;cart.splice(+b.dataset.i,1);save();render()});
+const open=()=>{step='cart';render();$('drawer').classList.add('on');$('closeCart').focus()};
+const close=()=>{$('drawer').classList.remove('on');$('openCart').focus()};
+$('openCart').addEventListener('click',open);$('closeCart').addEventListener('click',close);$('shade').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contains('on'))close()});
+$('add').addEventListener('click',()=>{const l=cart.find(x=>x.id===sel);if(l)l.q=Math.min(10,l.q+qty);else cart.push({id:sel,q:qty});save();open()});
+render();
+}
+</script>
+</body>
+</html>
