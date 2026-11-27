@@ -233,7 +233,7 @@ const CONFIG={
   bizId:'',                           /* מספר עוסק פטור */
   shipMin:7,shipMax:15,               /* ימי עסקים */
   warrantyMonths:12,
-  images:[],                          /* תמונות אמיתיות: ['img/1.jpg','img/2.jpg',...] – מחליפות את ההדמיות */
+  images:['https://ae-pic-a1.aliexpress-media.com/kf/S45e3dca85d9e468295d0efd3a7f21ab2S.png','https://ae-pic-a1.aliexpress-media.com/kf/Sc95fa33856964b88ad9c1e8926a89650o.jpg','https://ae-pic-a1.aliexpress-media.com/kf/Seb159ea1109a4b3cbc92509dca37ad9eA.jpg','https://ae-pic-a1.aliexpress-media.com/kf/S2a9836f8907348c998faeaab4fb1ad7bg.jpg'],                          /* תמונות אמיתיות: ['img/1.jpg','img/2.jpg',...] – מחליפות את ההדמיות */
   sale:{name:'בלאק פריידיי',end:'2026-11-30T23:59:59+02:00'} /* אחרי התאריך המחירים חוזרים לרגילים אוטומטית */
 };
 const P=[
@@ -270,7 +270,7 @@ const R=[
  /* 4: touch controls close-up */
  `<svg viewBox="0 0 600 600">${defs}<rect width="600" height="600" fill="url(#st)"/><ellipse cx="300" cy="372" rx="320" ry="14" fill="#000" opacity=".18" filter="url(#bl)"/><rect x="-40" y="260" width="560" height="90" rx="45" fill="url(#al)"/><rect x="-30" y="340" width="540" height="8" rx="4" fill="url(#led)"/><circle cx="440" cy="305" r="12" fill="none" stroke="#9a9da4" stroke-width="3"/><path d="M440 295v10" stroke="#9a9da4" stroke-width="3" stroke-linecap="round"/><circle cx="385" cy="305" r="12" fill="none" stroke="#9a9da4" stroke-width="3"/><path d="M379 305h12" stroke="#9a9da4" stroke-width="3"/><circle cx="330" cy="305" r="7" fill="#7a6cff"/><circle cx="330" cy="305" r="12" fill="none" stroke="#9a9da4" stroke-width="3"/></svg>`
 ];
-const imgs=CONFIG.images.length?CONFIG.images.map(s=>`<img src="${s}" alt="">`):R;
+const imgs=CONFIG.images.length?CONFIG.images.map(s=>`<img src="${s}" alt="PIXLUX Bar" referrerpolicy="no-referrer" loading="lazy">`):R;
 let cur=0;
 const show=i=>{cur=i;$('main').innerHTML=imgs[i]+(CONFIG.images.length?'':'<span class="render">הדמיה</span>');$('thumbs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
 $('thumbs').innerHTML=imgs.map((s,i)=>`<button data-i="${i}" aria-label="תמונה ${i+1}">${s.replace(/id="/g,'id="t'+i).replace(/url\(#/g,'url(#t'+i)}</button>`).join('');
