@@ -396,6 +396,7 @@ const render=()=>{
     body.innerHTML=`<h3>כמעט סיימנו</h3><div class="oid">מספר הזמנה: <b>${order.id}</b></div><p class="note">${items}<br>${order.name}, ${order.street}${order.apt?' '+order.apt:''}, ${order.city} ${order.zip}</p><div style="display:grid;gap:10px">${o}</div><p class="note" id="sendState">${order.sent?'פרטי ההזמנה התקבלו אצלנו.':'שולחים את פרטי ההזמנה…'}</p><p class="note">אחרי התשלום נשלח אישור למייל ${order.email}, ומספר מעקב כשהחבילה יוצאת.</p>`;
     foot.innerHTML=`<div class="tot"><span>לתשלום</span><span>${fmt(t)}</span></div><button class="btn alt" id="back2">חזרה לפרטים</button>`;
     $('back2').onclick=()=>{step='form';render()};
+    if($('ppBtn'))$('ppBtn').addEventListener('click',()=>{cart=[];save();$('cartCount').textContent='0';$('back2').remove()});
   }
 };
 $('dBody').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;cart.splice(+b.dataset.i,1);save();render()});
