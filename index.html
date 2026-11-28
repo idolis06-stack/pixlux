@@ -192,15 +192,12 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
   </table></div>
 </div></section>
 
-<section class="band" id="about"><div class="wrap two">
+<section class="band" id="about"><div class="wrap">
   <div>
     <h2>מי אנחנו</h2>
     <p style="margin-top:12px">PIXLUX הוא מותג ישראלי קטן של תאורה לסטאפ: לשולחן העבודה, לחדר הגיימינג ולפינת הלימודים. התחלנו מהפס למסך, ובקרוב יגיעו עוד מוצרי LED ו-RGB. כל הזמנה מטופלת ידנית, ואם משהו לא בסדר, עונה לכם בן אדם ולא בוט.</p>
   </div>
-  <div>
-    <h2>ביקורות</h2>
-    <div class="reviews" style="margin-top:12px"><p>עדיין אין ביקורות של לקוחות PIXLUX. קניתם? נשמח לשמוע מה דעתכם, ואם אפשר גם תמונה של הפס על השולחן שלכם.</p><a class="btn alt" id="revBtn" href="#contact" style="margin-top:12px;display:inline-flex">שליחת ביקורת במייל</a></div>
-  </div>
+  
 </div></section>
 
 <section class="band" id="reviews"><div class="wrap">
@@ -316,7 +313,7 @@ if(CONFIG.whatsapp)ct.push(`וואטסאפ: <a href="https://wa.me/${CONFIG.what
 if(CONFIG.email)ct.push('מייל: '+CONFIG.email);
 ct.push('מענה בימים א׳–ה׳');
 $('contactTxt').innerHTML=ct.join('<br>');
-if(CONFIG.email)$('revBtn').href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('ביקורת על PIXLUX Bar');
+if(CONFIG.email&&$('revBtn'))$('revBtn').href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('ביקורת על PIXLUX Bar');
 $('legal').textContent=`© ${new Date().getFullYear()} PIXLUX · מופעל על ידי ${CONFIG.bizName}, עוסק פטור${CONFIG.bizId?' '+CONFIG.bizId:''}`;
 
 /* delivery estimate */
