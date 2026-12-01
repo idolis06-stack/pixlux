@@ -255,9 +255,9 @@ const CONFIG={
   sale:{name:'השקה',until:'8.12',end:'2026-12-08T23:59:59+02:00'} /* אחרי התאריך המחירים חוזרים לרגילים אוטומטית */
 };
 const P=[
-  {id:'basic',name:'PIXLUX Bar',sub:'40 ס"מ, למסכים עד 27 אינץ׳',price:129,sale:109},
-  {id:'xl',name:'PIXLUX Bar XL',sub:'44 ס"מ, למסכים גדולים ומעוקלים',price:149,sale:129},
-  {id:'pair',name:'PIXLUX Bar Duo',sub:'שני פסים של 40 ס"מ, לשני מסכים',price:229,sale:189}
+  {id:'basic',name:'PIXLUX Bar',sub:'40 ס"מ, למסכים עד 27 אינץ׳',price:169,sale:129},
+  {id:'xl',name:'PIXLUX Bar XL',sub:'44 ס"מ, למסכים גדולים ומעוקלים',price:189,sale:149},
+  {id:'pair',name:'PIXLUX Bar Duo',sub:'שני פסים של 40 ס"מ, לשני מסכים',price:269,sale:229}
 ];
 const saleOn=()=>Date.now()<new Date(CONFIG.sale.end).getTime();
 const pr=p=>saleOn()?p.sale:p.price;
