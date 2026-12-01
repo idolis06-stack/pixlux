@@ -49,6 +49,8 @@ nav a{text-decoration:none;color:#333}nav a:hover{text-decoration:underline}
 .thumbs svg,.thumbs img{width:100%;height:100%;display:block;object-fit:cover}
 .price{font-size:26px;font-weight:700;margin-top:8px}
 .vat{font-size:13px;color:var(--mute)}
+.sale{font-size:15px;color:#b3261e;font-weight:600}
+.sale:empty{display:none}
 .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}.quotes blockquote{margin:0;background:var(--soft);border-radius:8px;padding:16px}.quotes cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--mute)}
 @media(max-width:720px){.quotes{grid-template-columns:minmax(0,1fr)}}
 .oid{background:var(--soft);border-radius:6px;padding:10px 12px;font-size:15px}.paynote{border:1px solid #e8c36a;background:#fff8e6;border-radius:6px;padding:10px 12px;font-size:14px}
@@ -137,7 +139,7 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
 </style>
 </head>
 <body>
-<div class="top"><span id="topTxt">משלוח חינם עד הבית לכל הארץ</span></div>
+<div class="top"><span id="topTxt">משלוח חינם עד הבית לכל הארץ</span> <span id="cd" style="opacity:.8;white-space:nowrap"></span></div>
 <header><div class="wrap hbar">
   <a class="logo" href="#top" aria-label="PIXLUX">PIXLUX</a>
   <nav aria-label="ניווט"><a href="#top">תאורת מסך</a><a href="#about">מי אנחנו</a><a href="#faq">שאלות נפוצות</a><a href="#contact">צור קשר</a></nav>
@@ -155,6 +157,7 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
       <h1>PIXLUX Bar – פס תאורה למסך עם RGB אחורי</h1>
       <p class="tag">אור נקי על השולחן, צבע מאחורי המסך.</p>
       <div class="price" id="price"></div>
+      <div class="sale" id="saleNote"></div>
       <div class="vat">המחיר כולל משלוח</div>
       <div class="stock">במלאי, נשלח תוך 1–2 ימי עסקים</div>
       <p class="rated"><span class="stars" aria-hidden="true">★★★★★</span> <b>מדורג 4.9 מתוך 5</b> ביותר מ-1,600 ביקורות של קונים על הדגם ודגמים דומים בחנויות אחרות ברשת. PIXLUX מוכרת אותו בישראל עם שירות בעברית ואחריות ל-12 חודשים.</p>
@@ -249,13 +252,15 @@ const CONFIG={
   shipMin:7,shipMax:15,               /* ימי עסקים */
   warrantyMonths:12,
   images:['img/1.jpg','img/2.jpg','img/3.jpg','img/4.jpg','img/5.jpg','img/6.jpg','img/7.jpg','img/8.jpg'],                          /* תמונות אמיתיות: ['img/1.jpg','img/2.jpg',...] – מחליפות את ההדמיות */
+  sale:{name:'השקה',until:'8.12',end:'2026-12-08T23:59:59+02:00'} /* אחרי התאריך המחירים חוזרים לרגילים אוטומטית */
 };
 const P=[
-  {id:'basic',name:'PIXLUX Bar',sub:'40 ס"מ, למסכים עד 27 אינץ׳',price:129},
-  {id:'xl',name:'PIXLUX Bar XL',sub:'44 ס"מ, למסכים גדולים ומעוקלים',price:149},
-  {id:'pair',name:'PIXLUX Bar Duo',sub:'שני פסים של 40 ס"מ, לשני מסכים',price:229}
+  {id:'basic',name:'PIXLUX Bar',sub:'40 ס"מ, למסכים עד 27 אינץ׳',price:129,sale:109},
+  {id:'xl',name:'PIXLUX Bar XL',sub:'44 ס"מ, למסכים גדולים ומעוקלים',price:149,sale:129},
+  {id:'pair',name:'PIXLUX Bar Duo',sub:'שני פסים של 40 ס"מ, לשני מסכים',price:229,sale:189}
 ];
-const pr=p=>p.price;
+const saleOn=()=>Date.now()<new Date(CONFIG.sale.end).getTime();
+const pr=p=>saleOn()?p.sale:p.price;
 const SPEC=[['אורך','40 ס"מ (Bar) או 44 ס"מ (Bar XL)'],['אור קדמי','3 גוונים: חם, ניטרלי וקר, עמעום רציף'],['תאורה אחורית','RGB, כמה צבעים ומצבים'],['חיבור','USB, 5V'],['התאמה','מסך שטוח ומעוקל, עם מדבקה לייצוב'],['שליטה','מגע בצד הפס'],['אחריות',CONFIG.warrantyMonths+' חודשים']];
 const BOX=['פס תאורה עם תפסן למסך','כבל USB','מדבקה דו-צדדית לייצוב (לא חובה)','מדריך התקנה בעברית'];
 const CMP=[['אורך','40 ס"מ','44 ס"מ','2 × 40 ס"מ'],['מתאים ל','מסך עד 27 אינץ׳','מסך גדול או מעוקל','עמדה עם שני מסכים'],['תאורה אחורית RGB','✓','✓','✓'],['שליטה במגע','✓','✓','✓']];
@@ -265,6 +270,7 @@ const FAQ=[
   ['אפשר לחבר למטען טלפון ולא למחשב?','כן, כל מטען USB רגיל מתאים.'],
   ['כמה זמן לוקח המשלוח?','בין '+CONFIG.shipMin+' ל-'+CONFIG.shipMax+' ימי עסקים. אחרי שליחת ההזמנה תקבלו מספר מעקב.'],
   ['מה ההבדל בין Bar ל-Bar XL?','התאורה זהה. Bar XL ארוך יותר (44 ס"מ) ומאיר שטח רחב יותר, ולכן מתאים למסך של 32 אינץ׳ ומעלה או למסך מעוקל רחב.'],
+  ['עד מתי המבצע?','מחירי ההשקה בתוקף עד 8.12 בחצות. מ-9.12 המחירים חוזרים לרגילים.'],
   ['מקבלים קבלה?','כן. קבלה נשלחת למייל אחרי התשלום.']
 ];
 const fmt=n=>'₪'+n;
@@ -317,8 +323,15 @@ const dm=d=>d.getDate()+'.'+(d.getMonth()+1);
 const now=new Date();
 $('eta').innerHTML=`<span>הזמנה היום תגיע בין <b>${dm(addBiz(now,CONFIG.shipMin))}</b> ל-<b>${dm(addBiz(now,CONFIG.shipMax))}</b></span><span class="note">משלוח חינם עם מספר מעקב</span>`;
 
-const upd=()=>{const p=P.find(x=>x.id===sel);$('qVal').textContent=qty;$('price').textContent=fmt(pr(p))};
-
+const upd=()=>{const p=P.find(x=>x.id===sel);$('qVal').textContent=qty;$('price').textContent=fmt(pr(p));$('saleNote').textContent=saleOn()?`מחיר ${CONFIG.sale.name} עד ${CONFIG.sale.until} · המחיר הרגיל: ${fmt(p.price)}`:''};
+/* sale bar + countdown */
+const tick=()=>{
+  if(!saleOn()){$('topTxt').textContent='משלוח חינם עד הבית לכל הארץ';$('cd').textContent='';return}
+  const ms=new Date(CONFIG.sale.end)-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  $('topTxt').textContent=`מבצע ${CONFIG.sale.name}: עד ₪40 הנחה על כל הדגמים · משלוח חינם`;
+  $('cd').textContent=`נגמר בעוד ${d} ימים, ${h} שעות ו-${m} דקות`;
+};
+tick();setInterval(()=>{const was=document.body.dataset.sale;tick();const now=String(saleOn());if(was&&was!==now)location.reload();document.body.dataset.sale=now},30000);
 $('opts').addEventListener('change',e=>{sel=e.target.value;upd();if(useReal){const m={basic:6,xl:7,pair:6}[sel];if(m!=null&&imgs[m])show(m)}});
 $('qMinus').addEventListener('click',()=>{qty=Math.max(1,qty-1);upd()});
 $('qPlus').addEventListener('click',()=>{qty=Math.min(10,qty+1);upd()});
