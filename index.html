@@ -31,6 +31,19 @@ a{color:inherit}
 button,input,textarea{font:inherit;color:inherit}
 .wrap{max-width:1200px;margin-inline:auto;padding-inline:max(4vw,16px)}
 .top{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:7px 16px}
+.top.on{background:linear-gradient(90deg,#120c22,#1b1030 30%,#0d1a2e 70%,#120c22);display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px 16px;position:relative;overflow:hidden}
+.top.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#ff3d6e,#ffb347,#4dd9ff,#9b6bff,#ff3d6e);background-size:200% 100%;animation:rgb 6s linear infinite}
+@keyframes rgb{to{background-position:200% 0}}
+.top.on #topTxt{font-size:16px;font-weight:700;letter-spacing:.2px}
+.top.on #topTxt b{color:#ffd27a}
+.cd{display:flex;gap:8px;direction:rtl}.cd:empty{display:none}
+.cd .u{display:flex;flex-direction:column;align-items:center;min-width:54px;padding:6px 6px 4px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.cd .n{font-size:26px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;direction:ltr}
+.cd .l{font-size:11px;opacity:.7;margin-top:3px}
+.cd .u.s .n{color:#ffd27a}.cd .u.s.t .n{animation:tk .35s ease-out}
+@keyframes tk{from{transform:translateY(-4px);opacity:.4}to{transform:none;opacity:1}}
+@media(max-width:600px){.top.on{gap:8px;padding:10px 8px}.top.on #topTxt{font-size:13px;width:100%}.cd .u{min-width:46px}.cd .n{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.top.on::after,.cd .u.s.t .n{animation:none}}
 header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
 .hbar{display:flex;align-items:center;gap:24px;min-height:64px}
 .logo{font:800 22px Rubik,Assistant,sans-serif;text-decoration:none;letter-spacing:.08em;direction:ltr}
@@ -139,7 +152,7 @@ footer a{display:block;text-decoration:none;padding:2px 0}footer a:hover{text-de
 </style>
 </head>
 <body>
-<div class="top"><span id="topTxt">משלוח חינם עד הבית לכל הארץ</span> <span id="cd" style="opacity:.8;white-space:nowrap"></span></div>
+<div class="top" id="topBar"><span id="topTxt">משלוח חינם עד הבית לכל הארץ</span><div class="cd" id="cd" aria-live="off"></div></div>
 <header><div class="wrap hbar">
   <a class="logo" href="#top" aria-label="PIXLUX">PIXLUX</a>
   <nav aria-label="ניווט"><a href="#top">תאורת מסך</a><a href="#about">מי אנחנו</a><a href="#faq">שאלות נפוצות</a><a href="#contact">צור קשר</a></nav>
@@ -325,13 +338,18 @@ $('eta').innerHTML=`<span>הזמנה היום תגיע בין <b>${dm(addBiz(now
 
 const upd=()=>{const p=P.find(x=>x.id===sel);$('qVal').textContent=qty;$('price').textContent=fmt(pr(p));$('saleNote').textContent=saleOn()?`מחיר ${CONFIG.sale.name} עד ${CONFIG.sale.until} · המחיר הרגיל: ${fmt(p.price)}`:''};
 /* sale bar + countdown */
+const pad=n=>String(n).padStart(2,'0');
 const tick=()=>{
-  if(!saleOn()){$('topTxt').textContent='משלוח חינם עד הבית לכל הארץ';$('cd').textContent='';return}
-  const ms=new Date(CONFIG.sale.end)-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
-  $('topTxt').textContent=`מבצע ${CONFIG.sale.name}: עד ₪40 הנחה על כל הדגמים · משלוח חינם`;
-  $('cd').textContent=`נגמר בעוד ${d} ימים, ${h} שעות ו-${m} דקות`;
+  if(!saleOn()){$('topBar').classList.remove('on');$('topTxt').textContent='משלוח חינם עד הבית לכל הארץ';$('cd').innerHTML='';return}
+  const ms=Math.max(0,new Date(CONFIG.sale.end)-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60;
+  const bar=$('topBar');if(!bar.classList.contains('on')){bar.classList.add('on');$('topTxt').innerHTML=`🔥 מבצע ${CONFIG.sale.name}: <b>עד ₪40 הנחה</b> על כל הדגמים · משלוח חינם`}
+  const cd=$('cd');
+  if(!cd.firstChild)cd.innerHTML=[['d','ימים'],['h','שעות'],['m','דקות'],['s','שניות']].map(([k,l])=>`<div class="u ${k}"><span class="n" data-k="${k}"></span><span class="l">${l}</span></div>`).join('');
+  const v={d:pad(d),h:pad(h),m:pad(m),s:pad(sc)};
+  cd.querySelectorAll('.n').forEach(n=>{if(n.textContent!==v[n.dataset.k])n.textContent=v[n.dataset.k]});
+  const su=cd.querySelector('.u.s');su.classList.remove('t');void su.offsetWidth;su.classList.add('t');
 };
-tick();setInterval(()=>{const was=document.body.dataset.sale;tick();const now=String(saleOn());if(was&&was!==now)location.reload();document.body.dataset.sale=now},30000);
+tick();setInterval(()=>{const was=document.body.dataset.sale;tick();const now=String(saleOn());if(was&&was!==now)location.reload();document.body.dataset.sale=now},1000);
 $('opts').addEventListener('change',e=>{sel=e.target.value;upd();if(useReal){const m={basic:6,xl:7,pair:6}[sel];if(m!=null&&imgs[m])show(m)}});
 $('qMinus').addEventListener('click',()=>{qty=Math.max(1,qty-1);upd()});
 $('qPlus').addEventListener('click',()=>{qty=Math.min(10,qty+1);upd()});
