@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE confident tech brand, short Hebrew lines, facts over hype
-   IDEA a premium dark product page like BenQ ScreenBar / Govee: big hero, buy box, feature rows
+   IDEA a premium dark product page: big hero, buy box, feature rows
    COLOUR near-black #0a0a0d, white text, warm light #ffd27a, one RGB gradient for glow
    TYPE Rubik for headings, Assistant for body */
 :root{--bg:#0a0a0d;--s1:#121217;--s2:#1a1a21;--ink:#f4f4f6;--mute:#a1a1aa;--line:rgba(255,255,255,.09);--warm:#ffd27a;--ok:#4ade80;--rgb:linear-gradient(90deg,#ff3d6e,#ffb347,#4dd9ff,#9b6bff,#ff3d6e)}
@@ -295,7 +295,6 @@ footer details summary{color:var(--ink)}
       <div class="pcd" id="pcd" aria-live="off"></div>
       <div class="vat">המחיר כולל משלוח</div>
       <div class="stock" id="stockTxt">משלוח חינם עד הבית, 7–15 ימי עסקים</div>
-      <p class="rated"><span class="stars" aria-hidden="true">★★★★★</span> <b>מדורג 4.9 מתוך 5</b> ביותר מ-1,600 ביקורות של קונים על הדגם ודגמים דומים בחנויות אחרות ברשת. PIXLUX מוכרת אותו בישראל עם שירות בעברית ואחריות ל-12 חודשים.</p>
       <div class="lbl">דגם</div>
       <div class="opts" id="opts" role="radiogroup" aria-label="דגם"></div>
       <div class="buyRow">
@@ -382,7 +381,6 @@ footer details summary{color:var(--ink)}
 const CONFIG={
   paypalMe:'pixluxstore',
   orderEmail:'pixluxil@gmail.com',                      /* לכאן יגיעו פרטי ההזמנות (דרך formsubmit.co) */
-  supplierUrl:'',                        /* שם המשתמש ב-PayPal.me */
   growLinks:{basic:'',pro:'',pair:''},/* קישורי תשלום מ-Grow לכל דגם */
   whatsapp:'',                        /* למשל 9725XXXXXXXX */
   phoneDisplay:'',                    /* למשל 05X-XXXXXXX */
@@ -491,19 +489,19 @@ upd();
 
 /* ---- cart ---- */
 let cart=[];
-try{cart=JSON.parse(localStorage.getItem('ziv-cart')||'[]')}catch(e){cart=[]}
-const save=()=>{try{localStorage.setItem('ziv-cart',JSON.stringify(cart))}catch(e){}};
+try{cart=JSON.parse(localStorage.getItem('pixlux-cart')||'[]')}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem('pixlux-cart',JSON.stringify(cart))}catch(e){}};
 cart=cart.filter(l=>P.some(p=>p.id===l.id));
 const total=()=>cart.reduce((s,l)=>s+pr(P.find(p=>p.id===l.id))*l.q,0);
 const count=()=>cart.reduce((s,l)=>s+l.q,0);
-const SUP={basic:{v:'40cm With RGB',n:1},xl:{v:'44cm With RGB',n:1},pair:{v:'40cm With RGB',n:2}};
+const ITEMS={basic:{v:'40cm With RGB',n:1},xl:{v:'44cm With RGB',n:1},pair:{v:'40cm With RGB',n:2}};
 const sendOrder=async()=>{
   const t=total();
-  const buy=cart.map(l=>{const s=SUP[l.id];return `${s.v} × ${s.n*l.q}`}).join('\n');
+  const buy=cart.map(l=>{const s=ITEMS[l.id];return `${s.v} × ${s.n*l.q}`}).join('\n');
   const lines=cart.map(l=>{const p=P.find(x=>x.id===l.id);return `${p.name} × ${l.q} = ${fmt(pr(p)*l.q)}`}).join('\n');
   const body={_subject:`הזמנה חדשה ${order.id} – ${fmt(t)}`,_template:'box',_captcha:'false',
     'מספר הזמנה':order.id,'סה״כ לתשלום (לחפש ב-PayPal לפי שם הלקוח או המייל והסכום)':fmt(t),'מה הלקוח הזמין':lines,
-    'להזמין אצל הספק (FEICAN)':buy,'קישור לספק':CONFIG.supplierUrl,
+    'פריטים לשליחה':buy,
     'Contact name':order.name,'Mobile':order.phone,'Street':order.street,'Apartment':order.apt||'-','City':order.city,'ZIP':order.zip,'Country':'Israel',
     'מייל הלקוח':order.email,'הערות לשליח':order.note||'-'};
   try{
