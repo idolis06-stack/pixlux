@@ -8,6 +8,14 @@
 <meta property="og:title" content="PIXLUX Bar – פס תאורה למסך עם RGB אחורי">
 <meta property="og:description" content="אור נקי על השולחן, צבע מאחורי המסך. משלוח חינם לכל הארץ.">
 <meta property="og:locale" content="he_IL">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://pixlux.shop/">
+<meta property="og:image" content="https://pixlux.shop/img/x/hero.jpg">
+<meta property="og:image:width" content="1400"><meta property="og:image:height" content="1400">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pixlux.shop/">
+<meta name="theme-color" content="#0a0a0d">
+<link rel="preload" as="image" href="img/x/hero.jpg" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='800' font-size='18' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
@@ -257,6 +265,50 @@ footer details summary{color:var(--ink)}
 .lbx.on{display:grid}.lbx img{max-width:100%;max-height:88vh;border-radius:12px}
 .lbx button{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}
 @media(max-width:960px){.revs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== fixes + visual polish 11.12 ===== */
+section[id],main[id],footer[id],details[id]{scroll-margin-top:80px}
+body.lock{overflow:hidden}
+@media(max-width:760px){footer{padding-bottom:110px}}
+/* ambient light spots behind sections */
+body{background:radial-gradient(900px 600px at 85% 8%,rgba(77,140,255,.10),transparent 70%),radial-gradient(800px 700px at 10% 38%,rgba(255,210,122,.06),transparent 70%),radial-gradient(900px 700px at 90% 62%,rgba(155,107,255,.07),transparent 70%),radial-gradient(800px 600px at 15% 88%,rgba(77,217,255,.05),transparent 70%),var(--bg)}
+header{box-shadow:0 1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35)}
+.logo{background:linear-gradient(90deg,#fff,#ffe2a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* hero: warm glow on the headline, RGB light under the product */
+.hero h1{text-shadow:0 0 60px rgba(255,210,122,.12)}
+.glow{filter:drop-shadow(0 0 22px rgba(255,210,122,.35))}
+.heroImg::before{content:"";position:absolute;inset:6% 4%;border-radius:40px;background:radial-gradient(closest-side,rgba(255,210,122,.30),transparent 75%);filter:blur(30px);z-index:-1}
+.heroImg::after{content:"";position:absolute;left:8%;right:8%;bottom:-18px;height:40px;border-radius:50%;background:var(--rgb);background-size:200% 100%;filter:blur(28px);opacity:.5;z-index:-1;animation:rgb 8s linear infinite}
+.heroImg img{box-shadow:0 40px 120px rgba(40,90,200,.35),0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.2)}
+/* buttons: light shine */
+.btn:not(.ghost):not(.alt){position:relative;overflow:hidden;background:linear-gradient(180deg,#fff,#e9e9ee);box-shadow:0 6px 24px rgba(255,210,122,.18),inset 0 -2px 0 rgba(0,0,0,.08)}
+.btn:not(.ghost):not(.alt)::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.btn:not(.ghost):not(.alt):hover::after{left:120%}
+.btn:not(.ghost):not(.alt):hover{box-shadow:0 10px 40px rgba(255,210,122,.4)}
+.box .btn:not(.alt){background:#111;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+/* cards: soft top highlight + depth, warm glow on hover */
+.trust,.stats div,.cmpWrap,.about,.opt,.eta,.pcd,.rv,.media,.main{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 50px rgba(0,0,0,.45)}
+.trust div{background:linear-gradient(180deg,#15151b,var(--s1))}
+.trust svg{filter:drop-shadow(0 0 8px rgba(255,210,122,.45))}
+.stats div{background:linear-gradient(180deg,#16161c,var(--s1));transition:transform .3s,box-shadow .3s,border-color .3s}
+.stats div:hover{transform:translateY(-3px);border-color:rgba(255,210,122,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 60px rgba(255,210,122,.10)}
+.stats b{filter:drop-shadow(0 0 18px rgba(255,210,122,.3))}
+.opt:has(input:checked){box-shadow:0 0 0 1px var(--warm) inset,0 0 30px rgba(255,210,122,.15)}
+.price{text-shadow:0 0 30px rgba(255,210,122,.18)}
+.main{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 80px rgba(0,0,0,.55),0 0 80px rgba(77,140,255,.10)}
+.rv{transition:transform .3s,box-shadow .3s,border-color .3s}
+.rv:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.6)}
+/* feature media: coloured light spill behind each image */
+.row .media{overflow:visible;border:0;background:none;box-shadow:none}
+.row .media::before{display:none}
+.row .media img,.row .media video{position:relative;z-index:1;border-radius:28px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 90px rgba(255,210,122,.16)}
+.row.rev .media img{box-shadow:0 30px 80px rgba(0,0,0,.55),0 -20px 90px rgba(155,107,255,.28),0 10px 90px rgba(255,61,110,.14)}
+.about{position:relative;overflow:hidden}
+.about::before{content:"";position:absolute;left:15%;right:15%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,210,122,.6),transparent)}
+.cmpWrap{position:relative}
+footer{position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--rgb);background-size:200% 100%;opacity:.5;animation:rgb 10s linear infinite}
+.sbar{box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.04),0 0 40px rgba(255,210,122,.08)}
+@media(prefers-reduced-motion:reduce){.heroImg::after,footer::before{animation:none}.btn::after{display:none}}
 @media(max-width:600px){.revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}.revs::-webkit-scrollbar{display:none}.revs .rv,.revs.clip .rv:nth-child(n){display:flex;flex:0 0 78%;scroll-snap-align:center;align-self:flex-start}.revmore{display:none!important}}
 </style>
 </head>
@@ -270,7 +322,7 @@ footer details summary{color:var(--ink)}
 
 <section class="hero" id="top">
   <div class="wrap heroIn">
-    <div class="heroTxt rv-in">
+    <div class="heroTxt">
       <span class="eyebrow">PIXLUX Bar · פס תאורה למסך</span>
       <h1>אור על השולחן.<br><span class="glow">לא על המסך.</span></h1>
       <p class="lead">פס תאורה שיושב על המסך, מאיר את השולחן והמקלדת בלי סנוור, ומוסיף תאורת RGB מאחור.</p>
@@ -278,7 +330,7 @@ footer details summary{color:var(--ink)}
       <div class="heroCta"><a class="btn" href="#buy">לבחירת דגם</a><a class="btn ghost" href="#how">איך זה עובד</a></div>
       <ul class="chips"><li>משלוח חינם עד הבית</li><li>אחריות 12 חודשים</li><li>ביטול תוך 14 יום</li></ul>
     </div>
-    <div class="heroImg rv-in"><img src="img/x/hero.jpg" alt="פס התאורה PIXLUX Bar דולק באור לבן חם, על רקע כחול כהה" width="1400" height="1400" fetchpriority="high"></div>
+    <div class="heroImg"><img src="img/x/hero.jpg" alt="פס התאורה PIXLUX Bar דולק באור לבן חם, על רקע כחול כהה" width="1400" height="1400" fetchpriority="high"></div>
   </div>
   <div class="wrap"><div class="trust rv-in">
     <div><svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 5v4h-10z"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><span><b>משלוח חינם</b><small>עד הבית, לכל הארץ</small></span></div>
@@ -330,7 +382,7 @@ footer details summary{color:var(--ink)}
     <div class="row rv-in"><div class="media"><video src="img/x/demo.mp4" poster="img/x/demo.jpg" autoplay muted loop playsinline preload="none" aria-label="סרטון: התקנת הפס על המסך ושליטה במגע"></video></div>
       <div><span class="eyebrow">התקנה</span><h3>שמים על המסך. זהו.</h3><p>תפס שיושב על המסך, בלי ברגים ובלי כלים. מחברים ב-USB למחשב או למטען, ומדליקים בנגיעה.</p><ul><li>פחות מדקה להתקנה</li><li>שולחן פנוי, בלי בסיס ובלי זרוע</li></ul></div></div>
   </div>
-  <div class="stats rv-in"><div><b>40/44</b><span>ס״מ, למסכים עד ומעל 27″</span></div><div><b>3</b><span>גווני אור + עמעום</span></div><div><b>RGB</b><span>תאורה אחורית</span></div><div><b>USB</b><span>חיבור למחשב או מטען</span></div></div>
+  <div class="stats rv-in"><div><b>40/44</b><span>ס״מ, למסכים עד 27 אינץ׳ ומעלה</span></div><div><b>3</b><span>גווני אור + עמעום</span></div><div><b>RGB</b><span>תאורה אחורית</span></div><div><b>USB</b><span>חיבור למחשב או מטען</span></div></div>
   <div class="cmpWrap rv-in"><h3>איזה דגם מתאים לך</h3><table class="cmp">
     <thead><tr><th></th><th>Bar</th><th>Bar XL</th><th>Bar Duo</th></tr></thead>
     <tbody id="cmp"></tbody>
@@ -436,7 +488,7 @@ const R=[
 let useReal=CONFIG.images.length>0;
 let imgs=useReal?CONFIG.images.map(s=>`<img src="${s}" alt="PIXLUX Bar – פס תאורה למסך" referrerpolicy="no-referrer" loading="lazy">`):R;
 let cur=0;
-const show=i=>{cur=i;$('main').innerHTML=imgs[i]+(useReal?'':'<span class="render">הדמיה</span>');$('thumbs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
+const show=i=>{cur=i;$('main').innerHTML=imgs[i].replace(' loading="lazy"','')+(useReal?'':'<span class="render">הדמיה</span>');$('thumbs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
 $('thumbs').innerHTML=imgs.map((s,i)=>`<button data-i="${i}" aria-label="תמונה ${i+1}">${s.replace(/id="/g,'id="t'+i).replace(/url\(#/g,'url(#t'+i)}</button>`).join('');
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 show(0);
@@ -465,7 +517,6 @@ if(CONFIG.whatsapp)ct.push(`וואטסאפ: <a href="https://wa.me/${CONFIG.what
 if(CONFIG.email)ct.push('מייל: '+CONFIG.email);
 ct.push('מענה בימים א׳–ה׳');
 $('contactTxt').innerHTML=ct.join('<br>');
-if(CONFIG.email&&$('revBtn'))$('revBtn').href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('ביקורת על PIXLUX Bar');
 $('legal').textContent=`© ${new Date().getFullYear()} PIXLUX · מופעל על ידי ${CONFIG.bizName}, עוסק פטור${CONFIG.bizId?' '+CONFIG.bizId:''}`;
 
 /* delivery estimate */
@@ -492,8 +543,8 @@ tick();setInterval(()=>{const was=document.body.dataset.sale;tick();const now=St
 
 /* hero price, sticky buy bar, reveal */
 {const p0=P[0];$('heroPrice').textContent='מ-'+fmt(pr(p0));$('heroNote').textContent=saleOn()?`מחיר השקה עד ${CONFIG.sale.until} · במקום ${fmt(p0.price)}`:'משלוח חינם';$('sbPrice').textContent='מ-'+fmt(pr(p0));
-const sb=$('sbar'),hero=document.querySelector('.heroCta'),buy=$('add');const vis=new Map();
-const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));const show=!vis.get(hero)&&!vis.get(buy);sb.classList.toggle('on',show);sb.setAttribute('aria-hidden',String(!show))});io.observe(hero);io.observe(buy);
+const sb=$('sbar'),hero=document.querySelector('.heroCta'),buy=document.querySelector('.pdp');const vis=new Map();
+const past=new Map();const io=new IntersectionObserver(es=>{es.forEach(e=>{vis.set(e.target,e.isIntersecting);past.set(e.target,!e.isIntersecting&&e.boundingClientRect.top<0)});const show=past.get(hero)&&!vis.get(buy)&&!$('drawer').classList.contains('on');sb.classList.toggle('on',!!show);sb.setAttribute('aria-hidden',String(!show))});io.observe(hero);io.observe(buy);
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv-in').forEach(el=>ro.observe(el));}
 $('opts').addEventListener('change',e=>{sel=e.target.value;upd();if(useReal){const m={basic:6,xl:7,pair:6}[sel];if(m!=null&&imgs[m])show(m)}});
 $('qMinus').addEventListener('click',()=>{qty=Math.max(1,qty-1);upd()});
@@ -545,8 +596,10 @@ const render=()=>{
       if(!/^\S+@\S+\.\S+$/.test(v('fe'))){$('ferr').textContent='נא לבדוק את כתובת המייל.';return}
       if(!/^\d{7}$/.test(v('fz'))){$('ferr').textContent='נא למלא מיקוד בן 7 ספרות.';return}
       try{localStorage.setItem('pixlux-addr',JSON.stringify({fn:v('fn'),fp:v('fp'),fe:v('fe'),fa:v('fa'),fa2:v('fa2'),fc:v('fc'),fz:v('fz')}))}catch(e){}
+      const sig=JSON.stringify([cart,v('fn'),v('fp'),v('fe'),v('fa'),v('fa2'),v('fc'),v('fz'),v('fo')]);
+      if(order.sig===sig&&order.id){step='pay';render();return}
       const d=new Date(),id='PX-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-      order={id,name:v('fn'),phone:v('fp'),email:v('fe'),street:v('fa'),apt:v('fa2'),city:v('fc'),zip:v('fz'),note:v('fo'),sent:false};
+      order={id,name:v('fn'),phone:v('fp'),email:v('fe'),street:v('fa'),apt:v('fa2'),city:v('fc'),zip:v('fz'),note:v('fo'),sent:false,sig};
       step='pay';render();sendOrder();
     };
   }else{
@@ -561,8 +614,9 @@ const render=()=>{
   }
 };
 $('dBody').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;cart.splice(+b.dataset.i,1);save();render()});
-const open=()=>{step='cart';render();$('drawer').classList.add('on');$('closeCart').focus()};
-const close=()=>{$('drawer').classList.remove('on');$('openCart').focus()};
+const open=()=>{step='cart';render();$('drawer').classList.add('on');document.body.classList.add('lock');$('sbar').classList.remove('on');$('closeCart').focus()};
+const close=()=>{$('drawer').classList.remove('on');document.body.classList.remove('lock');$('openCart').focus()};
+$('drawer').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...$('drawer').querySelectorAll('.box a[href],.box button,.box input,.box textarea')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 $('openCart').addEventListener('click',open);$('closeCart').addEventListener('click',close);$('shade').addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contains('on'))close()});
 $('add').addEventListener('click',()=>{const l=cart.find(x=>x.id===sel);if(l)l.q=Math.min(10,l.q+qty);else cart.push({id:sel,q:qty});save();open()});
