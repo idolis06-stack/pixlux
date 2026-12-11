@@ -232,6 +232,25 @@ footer details summary{color:var(--ink)}
 @media(max-width:960px){.heroIn,.pdp,.row{grid-template-columns:minmax(0,1fr)}.row.rev .media{order:0}.gal{position:static}.trust,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.heroImg{order:-1}}
 @media(max-width:760px){nav{display:none}.sbar{display:flex}.top.on{gap:6px 10px;padding:8px 10px}#topTxt{width:100%}.ttl{font-size:13px}.top.on .go{display:none}.cd .u{width:38px;height:34px}.cd .n{font-size:15px}.pcd .tiles{width:100%;justify-content:space-between}.pcd .t{flex:1;width:auto}}
 @media(max-width:480px){.fcols{grid-template-columns:minmax(0,1fr)}.trust div{padding:16px 14px}.revs{columns:1}.revs.clip .rv:nth-child(n+4){display:none}.cmp th,.cmp td{padding:12px 12px;font-size:14px}.hero h1{font-size:40px}}
+/* reviews minimal */
+.revs{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 36px}
+.rv{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding-top:24px;margin:0;overflow:visible}
+.rv .rvb{padding:0}
+.rv .rvst{order:-1;margin:0 0 14px;font-size:12px;letter-spacing:3px;color:var(--warm)}
+.rv .rvb p{order:0;margin:0;font-size:16px;line-height:1.75;color:#e4e4ea}
+.rv .rvh{order:1;margin-top:18px;display:block;line-height:1.6}
+.rv .rvav{display:none}
+.rv .rvh>div{display:inline}
+.rv .rvh b{display:inline;font-size:14px}
+.rv .rvh small{display:inline;color:var(--mute)!important;font-size:12.5px}
+.rv .rvh small::before{content:" · "}
+.rv .rvf{order:2;border:0;padding:0;margin-top:2px;justify-content:flex-start;gap:0}
+.rv .rvf span+span::before{content:" · "}
+.rv .rvph{order:3;aspect-ratio:auto;background:none;display:flex;gap:8px;margin-top:18px}
+.rv .rvph img{width:64px;height:64px;border-radius:10px;flex:none;opacity:.9}
+.revs.clip .rv:nth-child(n+5){display:flex}.revs.clip .rv:nth-child(n+7){display:none}
+@media(max-width:960px){.revs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.revs{grid-template-columns:minmax(0,1fr);gap:32px}.revs.clip .rv:nth-child(n+4){display:none}}
 </style>
 </head>
 <body>
