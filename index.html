@@ -33,24 +33,31 @@ button,input,textarea{font:inherit;color:inherit}
 /* promo bar */
 .top{background:#050507;color:#fff;text-align:center;font-size:14px;padding:9px 16px;border-bottom:1px solid var(--line)}
 .top .go{display:none}
-.top.on{display:flex;align-items:center;justify-content:center;gap:14px 22px;flex-wrap:wrap;padding:10px 16px;position:relative;overflow:hidden;background:radial-gradient(60% 220% at 50% 0%,rgba(255,170,80,.16),transparent 70%),#050507}
-.top.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--rgb);background-size:200% 100%;animation:rgb 6s linear infinite;opacity:.9}
+.top.on{display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;padding:8px 16px;position:relative;background:linear-gradient(90deg,#0b0a08,#17120a 50%,#0b0a08);border-bottom:0}
+.top.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rgb);background-size:200% 100%;animation:rgb 6s linear infinite;opacity:.8}
 @keyframes rgb{to{background-position:200% 0}}
+@keyframes pulse{50%{opacity:.3}}
 #topTxt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
-.pill{font-size:12px;font-weight:800;letter-spacing:.04em;color:#000;background:linear-gradient(90deg,#ffd27a,#ffb347);padding:3px 10px;border-radius:999px;box-shadow:0 0 18px rgba(255,190,90,.45)}
-.ttl{font-size:15px;font-weight:600;color:#e9e9ee}.ttl b{color:var(--warm)}
-.cd{display:flex;align-items:center;gap:4px;direction:ltr}.cd:empty{display:none}
-.cd .u{display:flex;align-items:baseline;gap:3px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
-.cd .sep{color:rgba(255,255,255,.35);font-weight:700}
-.cd .n{font:800 17px/1 Rubik,Assistant,sans-serif;font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
-.cd .l{font-size:11px;color:var(--mute)}
-.cd .u.s .n{color:var(--warm)}.cd .u.s.t .n{animation:tk .35s ease-out}
-@keyframes tk{from{transform:translateY(-3px);opacity:.4}to{transform:none;opacity:1}}
-.top.on .go{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;background:#fff;color:#000;font-weight:800;font-size:13px;text-decoration:none}
-.top.on .go:hover{background:var(--warm)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--warm);border:1px solid rgba(255,210,122,.45);background:rgba(255,210,122,.08);padding:2px 10px;border-radius:999px;white-space:nowrap}
+.pill::before,.pcd .pt::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--warm);box-shadow:0 0 8px var(--warm);animation:pulse 1.6s ease-in-out infinite;flex:none}
+.ttl{font-size:14px;font-weight:600;color:#d9d9e0}.ttl b{color:#fff;font-weight:800}
+.cd{display:flex;align-items:center;gap:5px}.cd:empty{display:none}
+.cd .u{display:flex;flex-direction:column;align-items:center;justify-content:center;width:40px;height:38px;border-radius:8px;background:#1b1710;border:1px solid rgba(255,210,122,.22)}
+.cd .n{font:700 16px/1 Rubik,Assistant,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.cd .l{font-size:9.5px;line-height:1;color:var(--mute);margin-top:3px}
+.cd .u.s .n{color:var(--warm)}
+.top.on .go{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:13px;color:var(--warm);text-decoration:none;border-bottom:1px solid rgba(255,210,122,.4);line-height:1.4}
+.top.on .go:hover{color:#fff;border-color:#fff}
 /* in-box countdown */
-.pcd{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,210,122,.35);background:linear-gradient(90deg,rgba(255,210,122,.10),rgba(255,210,122,.02));font-size:14px;color:#e9e9ee}
-.pcd:empty{display:none}.pcd b{font:800 16px Rubik,Assistant,sans-serif;color:var(--warm);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.pcd{margin-top:16px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,210,122,.28);background:linear-gradient(180deg,rgba(255,210,122,.07),rgba(255,210,122,.01));display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.pcd:empty{display:none}
+.pcd .pt{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#f1f1f4;line-height:1.35}
+.pcd .pt small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.pcd .tiles{display:flex;gap:6px}
+.pcd .t{width:56px;padding:9px 0 7px;border-radius:12px;background:var(--s2);border:1px solid var(--line);text-align:center}
+.pcd .t b{display:block;font:800 22px/1 Rubik,Assistant,sans-serif;font-variant-numeric:tabular-nums}
+.pcd .t span{display:block;font-size:11px;color:var(--mute);margin-top:5px;line-height:1}
+.pcd .t.s b{color:var(--warm)}
 /* header */
 header{position:sticky;top:0;z-index:30;background:rgba(10,10,13,.72);backdrop-filter:saturate(150%) blur(16px);-webkit-backdrop-filter:saturate(150%) blur(16px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;gap:28px;min-height:64px}
@@ -221,14 +228,14 @@ footer details summary{color:var(--ink)}
 /* reveal */
 .rv-in{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .rv-in.vis{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.top.on::after,.cd .u.s.t .n{animation:none}.rv-in{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.top.on::after,.pill::before,.pcd .pt::before{animation:none}.rv-in{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media(max-width:960px){.heroIn,.pdp,.row{grid-template-columns:minmax(0,1fr)}.row.rev .media{order:0}.gal{position:static}.trust,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.heroImg{order:-1}}
-@media(max-width:760px){nav{display:none}.sbar{display:flex}.top.on{gap:8px 10px;padding:9px 8px}.ttl{font-size:13px}.top.on .go{display:none}.cd .u{padding:3px 6px}.cd .n{font-size:15px}.cd .l{font-size:10px}}
+@media(max-width:760px){nav{display:none}.sbar{display:flex}.top.on{gap:6px 10px;padding:8px 10px}#topTxt{width:100%}.ttl{font-size:13px}.top.on .go{display:none}.cd .u{width:38px;height:34px}.cd .n{font-size:15px}.pcd .tiles{width:100%;justify-content:space-between}.pcd .t{flex:1;width:auto}}
 @media(max-width:480px){.fcols{grid-template-columns:minmax(0,1fr)}.trust div{padding:16px 14px}.revs{columns:1}.revs.clip .rv:nth-child(n+4){display:none}.cmp th,.cmp td{padding:12px 12px;font-size:14px}.hero h1{font-size:40px}}
 </style>
 </head>
 <body>
-<div class="top" id="topBar"><span id="topTxt">משלוח חינם עד הבית לכל הארץ</span><div class="cd" id="cd" aria-label="זמן שנותר למבצע"></div><a class="go" href="#buy">לקנייה</a></div>
+<div class="top" id="topBar"><span id="topTxt">משלוח חינם עד הבית לכל הארץ</span><div class="cd" id="cd" aria-label="זמן שנותר למבצע"></div><a class="go" href="#buy">לקנייה ←</a></div>
 <header><div class="wrap hbar">
   <a class="logo" href="#top" aria-label="PIXLUX, לראש הדף">PIXLUX</a>
   <nav aria-label="ניווט"><a href="#buy">המוצר</a><a href="#how">איך זה עובד</a><a href="#reviews">ביקורות</a><a href="#faq">שאלות נפוצות</a><a href="#contact">צור קשר</a></nav>
@@ -443,13 +450,12 @@ const pad=n=>String(n).padStart(2,'0');
 const tick=()=>{
   if(!saleOn()){$('topBar').classList.remove('on');$('topTxt').textContent='משלוח חינם עד הבית לכל הארץ';$('cd').innerHTML='';$('pcd').innerHTML='';return}
   const ms=Math.max(0,new Date(CONFIG.sale.end)-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60;
-  const bar=$('topBar');if(!bar.classList.contains('on')){bar.classList.add('on');$('topTxt').innerHTML=`<span class="pill">מבצע ${CONFIG.sale.name}</span><span class="ttl">עד <b>₪40 הנחה</b> על כל הדגמים · עד ${CONFIG.sale.until}</span>`}
-  const cd=$('cd');
-  if(!cd.firstChild)cd.innerHTML=[['d','ימים'],['h','שע׳'],['m','דק׳'],['s','שנ׳']].map(([k,l],i)=>`${i?'<span class="sep">:</span>':''}<div class="u ${k}"><span class="n" data-k="${k}"></span><span class="l">${l}</span></div>`).join('');
+  const bar=$('topBar');if(!bar.classList.contains('on')){bar.classList.add('on');$('topTxt').innerHTML=`<span class="pill">מבצע ${CONFIG.sale.name}</span><span class="ttl">עד <b>₪40 הנחה</b> על כל הדגמים · נגמר בעוד</span>`}
+  const cd=$('cd'),pc=$('pcd');
+  if(!cd.firstChild)cd.innerHTML=[['d','ימים'],['h','שעות'],['m','דקות'],['s','שניות']].map(([k,l])=>`<div class="u ${k}"><span class="n" data-k="${k}"></span><span class="l">${l}</span></div>`).join('');
+  if(!pc.firstChild)pc.innerHTML=`<div class="pt"><span>מחיר ההשקה נגמר בעוד<small>אחרי ${CONFIG.sale.until} המחירים חוזרים לרגילים</small></span></div><div class="tiles">`+[['d','ימים'],['h','שעות'],['m','דקות'],['s','שניות']].map(([k,l])=>`<div class="t ${k}"><b data-k="${k}"></b><span>${l}</span></div>`).join('')+'</div>';
   const v={d:pad(d),h:pad(h),m:pad(m),s:pad(sc)};
-  cd.querySelectorAll('.n').forEach(n=>{if(n.textContent!==v[n.dataset.k])n.textContent=v[n.dataset.k]});
-  const su=cd.querySelector('.u.s');su.classList.remove('t');void su.offsetWidth;su.classList.add('t');
-  $('pcd').innerHTML=`⏱ מחיר ההשקה נגמר בעוד <b>${d}</b> ימים · <b>${pad(h)}:${pad(m)}:${pad(sc)}</b>`;
+  document.querySelectorAll('#cd [data-k],#pcd [data-k]').forEach(n=>{if(n.textContent!==v[n.dataset.k])n.textContent=v[n.dataset.k]});
 };
 $('stockTxt').textContent=`משלוח חינם עד הבית, ${CONFIG.shipMin}–${CONFIG.shipMax} ימי עסקים`;
 tick();setInterval(()=>{const was=document.body.dataset.sale;tick();const now=String(saleOn());if(was&&was!==now)location.reload();document.body.dataset.sale=now},1000);
