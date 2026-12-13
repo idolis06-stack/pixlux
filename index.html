@@ -481,12 +481,12 @@ const CONFIG={
   shipMin:7,shipMax:15,               /* ימי עסקים */
   warrantyMonths:12,
   images:['img/1.jpg','img/2.jpg','img/3.jpg','img/4.jpg','img/5.jpg','img/6.jpg','img/7.jpg','img/8.jpg'],                          /* תמונות אמיתיות: ['img/1.jpg','img/2.jpg',...] – מחליפות את ההדמיות */
-  sale:{name:'השקה',until:'15.12',end:'2026-12-15T23:59:59+02:00'} /* אחרי התאריך המחירים חוזרים לרגילים אוטומטית */
+  sale:{name:'השקה',until:'15.12',end:'2026-12-13T00:00:00+02:00'} /* מבצע ההשקה הסתיים ב-13.12; 129/149/229 הם המחירים הרגילים */
 };
 const P=[
-  {id:'basic',name:'PIXLUX Bar',sub:'40 ס"מ, למסכים עד 27 אינץ׳',price:169,sale:129},
-  {id:'xl',name:'PIXLUX Bar XL',sub:'44 ס"מ, למסכים גדולים ומעוקלים',price:189,sale:149},
-  {id:'pair',name:'PIXLUX Bar Duo',sub:'שני פסים של 40 ס"מ, לשני מסכים',price:269,sale:229}
+  {id:'basic',name:'PIXLUX Bar',sub:'40 ס"מ, למסכים עד 27 אינץ׳',price:129,sale:129},
+  {id:'xl',name:'PIXLUX Bar XL',sub:'44 ס"מ, למסכים גדולים ומעוקלים',price:149,sale:149},
+  {id:'pair',name:'PIXLUX Bar Duo',sub:'שני פסים של 40 ס"מ, לשני מסכים',price:229,sale:229}
 ];
 const saleOn=()=>Date.now()<new Date(CONFIG.sale.end).getTime();
 const pr=p=>saleOn()?p.sale:p.price;
@@ -499,7 +499,6 @@ const FAQ=[
   ['אפשר לחבר למטען טלפון ולא למחשב?','כן, כל מטען USB רגיל מתאים.'],
   ['כמה זמן לוקח המשלוח?','בין '+CONFIG.shipMin+' ל-'+CONFIG.shipMax+' ימי עסקים. אחרי שליחת ההזמנה תקבלו מספר מעקב.'],
   ['מה ההבדל בין Bar ל-Bar XL?','התאורה זהה. Bar XL ארוך יותר (44 ס"מ) ומאיר שטח רחב יותר, ולכן מתאים למסך של 32 אינץ׳ ומעלה או למסך מעוקל רחב.'],
-  ['עד מתי המבצע?','מחירי ההשקה בתוקף עד 15.12 בחצות. מ-16.12 המחירים חוזרים לרגילים.'],
   ['מקבלים קבלה?','כן. קבלה נשלחת למייל אחרי התשלום.']
 ];
 const fmt=n=>'₪'+n;
