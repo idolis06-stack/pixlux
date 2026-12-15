@@ -30,6 +30,7 @@
 :root{--bg:#faf9f7;--s1:#fff;--s2:#f1efeb;--ink:#141414;--mute:#5f5f66;--line:#e6e3de;--ok:#1d7a46}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
+[id]{scroll-margin-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Assistant,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 body.lock{overflow:hidden}
 h1,h2,h3{margin:0;line-height:1.15;font-family:Rubik,Assistant,sans-serif;font-weight:800;letter-spacing:-.01em}
@@ -77,6 +78,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(250,249,247,.92);backdro
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .feat figure{margin:0;background:var(--s1);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .feat img,.feat video{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;background:var(--s2)}
+.feat img.dg{aspect-ratio:auto;background:#fff}
 .feat figcaption{padding:18px 20px 22px}
 .feat figcaption p{color:var(--mute);margin-top:6px}
 .mini{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -252,7 +254,7 @@ footer details>div{color:var(--mute)}
 <section class="sec" id="how" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
   <div class="secT"><h2>למה פס ולא מנורה</h2><p>מאיר רק איפה שצריך, ולא תופס מקום על השולחן.</p></div>
   <div class="feat">
-    <figure><img src="img/x/f-glow.jpg" alt="פס התאורה דולק מעל מסך מחשב" loading="lazy" decoding="async" width="874" height="656"><figcaption><h3>אור על המקלדת, לא במסך</h3><p>האור יוצא בזווית כלפי מטה. המסך נשאר נקי, בלי בוהק ובלי השתקפויות.</p></figcaption></figure>
+    <figure><img class="dg" src="img/x/angle.jpg" alt="איור: תאורת תקרה משתקפת במסך ומסנוורת, ופס על המסך מאיר כלפי מטה בלי השתקפות" loading="lazy" decoding="async" width="1068" height="508"><figcaption><h3>אור על המקלדת, לא במסך</h3><p>האור יוצא בזווית כלפי מטה. המסך נשאר נקי, בלי בוהק ובלי השתקפויות.</p></figcaption></figure>
     <figure><video src="img/x/demo.mp4" poster="img/x/demo.jpg" autoplay muted loop playsinline preload="none" aria-label="סרטון: התקנת הפס על המסך ושליטה במגע"></video><figcaption><h3>מתקינים בפחות מדקה</h3><p>תפס שיושב על המסך, בלי ברגים ובלי כלים. מחברים ב-USB ומדליקים בנגיעה.</p></figcaption></figure>
   </div>
   <ul class="mini"><li><b>3 גווני לבן</b><span>חם, ניטרלי וקר, עם עמעום</span></li><li><b>שולחן פנוי</b><span>בלי בסיס ובלי זרוע</span></li><li><b>חיבור USB</b><span>למחשב או לכל מטען טלפון</span></li></ul>
