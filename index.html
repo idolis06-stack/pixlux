@@ -25,7 +25,7 @@
 <style>
 /* VOICE confident tech brand, short Hebrew lines, facts over hype
    IDEA a premium dark product page: big hero, buy box, feature rows
-   COLOUR near-black #0a0a0d, white text, warm light #ffd27a, one RGB gradient for glow
+   COLOUR near-black #0a0a0d, white text, warm light #ffd27a only (no RGB: the bar is white light only)
    TYPE Rubik for headings, Assistant for body */
 :root{--bg:#0a0a0d;--s1:#121217;--s2:#1a1a21;--ink:#f4f4f6;--mute:#a1a1aa;--line:rgba(255,255,255,.09);--warm:#ffd27a;--ok:#4ade80;--rgb:linear-gradient(90deg,#ff3d6e,#ffb347,#4dd9ff,#9b6bff,#ff3d6e)}
 *{box-sizing:border-box;min-width:0}
@@ -276,7 +276,7 @@ body.lock{overflow:hidden}
 body{background:radial-gradient(900px 600px at 85% 8%,rgba(77,140,255,.10),transparent 70%),radial-gradient(800px 700px at 10% 38%,rgba(255,210,122,.06),transparent 70%),radial-gradient(900px 700px at 90% 62%,rgba(155,107,255,.07),transparent 70%),radial-gradient(800px 600px at 15% 88%,rgba(77,217,255,.05),transparent 70%),var(--bg)}
 header{box-shadow:0 1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35)}
 .logo{background:linear-gradient(90deg,#fff,#ffe2a8);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* hero: warm glow on the headline, RGB light under the product */
+/* hero: warm glow on the headline */
 .hero h1{text-shadow:0 0 60px rgba(255,210,122,.12)}
 .glow{filter:drop-shadow(0 0 22px rgba(255,210,122,.35))}
 .heroImg::before{content:"";position:absolute;inset:6% 4%;border-radius:40px;background:radial-gradient(closest-side,rgba(255,210,122,.30),transparent 75%);filter:blur(30px);z-index:-1}
@@ -342,6 +342,25 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;b
 .sbar small b{font:inherit;color:#ffb35c;font-variant-numeric:tabular-nums}
 .cartSave{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#0a7a3a;background:#eafaf0;border-radius:8px;padding:8px 10px}
 @media(max-width:600px){.revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}.revs::-webkit-scrollbar{display:none}.revs .rv,.revs.clip .rv:nth-child(n){display:flex;flex:0 0 78%;scroll-snap-align:center;align-self:flex-start}.revmore{display:none!important}}
+
+/* ===== trust pass 15.12: calmer look, no rainbow/neon effects (bar is white light only) ===== */
+body{background:var(--bg)}
+.hero::before,.heroImg::after,.heroImg::before,.top.on::after,footer::before,.about::before{display:none}
+.heroImg img,.main{box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.45)}
+.row .media img,.row .media video,.row.rev .media img{box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.45)}
+.logo{background:none;color:var(--ink);-webkit-text-fill-color:currentColor;text-shadow:none}
+.glow{filter:none}
+.hero h1,.price{text-shadow:none}
+.stats b{background:none;color:var(--ink);-webkit-text-fill-color:currentColor;filter:none}
+.stats div:hover{transform:none;border-color:var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 50px rgba(0,0,0,.45)}
+.trust svg{filter:none}
+.btn:not(.ghost):not(.alt){background:var(--ink);box-shadow:none}
+.btn:not(.ghost):not(.alt)::after{display:none}
+.btn:not(.ghost):not(.alt):hover,.btn:hover{transform:none;box-shadow:none;background:#fff}
+.opt:has(input:checked){box-shadow:0 0 0 1px var(--warm) inset}
+.rv:hover{transform:none}
+.sbar{box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.ask{font-size:14px;color:var(--mute);margin-top:6px}.ask a{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -357,7 +376,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;b
     <div class="heroTxt">
       <span class="eyebrow">PIXLUX Bar · פס תאורה למסך</span>
       <h1>אור על השולחן.<br><span class="glow">לא על המסך.</span></h1>
-      <p class="lead">פס תאורה שיושב על המסך, מאיר את השולחן והמקלדת בלי סנוור, ויודע להאיר גם בצבעי RGB.</p>
+      <p class="lead">פס תאורה שיושב על המסך, ומאיר רק את השולחן והמקלדת. בלי סנוור, בלי השתקפות במסך ובלי מנורה שתופסת מקום.</p>
       <div class="heroPrice"><b id="heroPrice"></b><span id="heroNote"></span></div>
       <div class="heroCta"><a class="btn" href="#buy">לבחירת דגם</a><a class="btn ghost" href="#how">איך זה עובד</a></div>
       <ul class="chips"><li>משלוח חינם עד הבית</li><li>אחריות 12 חודשים</li><li>ביטול תוך 14 יום</li></ul>
@@ -394,8 +413,9 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;b
       </div>
       <div class="eta" id="eta"></div>
       <p class="pays">תשלום מאובטח דרך PayPal · קבלה נשלחת במייל</p>
+      <p class="ask">שאלה לפני שקונים? כתבו לנו: <a href="mailto:pixluxil@gmail.com">pixluxil@gmail.com</a></p>
       <div class="acc">
-        <details open><summary>תיאור</summary><div><p>פס תאורה שנתלה על החלק העליון של המסך ומאיר את השולחן והמקלדת. האור יוצא בזווית כלפי מטה, כך שהוא לא משתקף במסך ולא מסנוור. מלבד 3 גווני הלבן, הפס יכול להאיר גם בצבעי RGB.</p><p style="margin-top:8px">מתחבר ב-USB למחשב או לכל מטען טלפון. ההתקנה לוקחת פחות מדקה ולא דורשת כלים.</p></div></details>
+        <details open><summary>תיאור</summary><div><p>פס תאורה שנתלה על החלק העליון של המסך ומאיר את השולחן והמקלדת. האור יוצא בזווית כלפי מטה, כך שהוא לא משתקף במסך ולא מסנוור. יש 3 גווני לבן, מחם לקר, ועמעום בנגיעה.</p><p style="margin-top:8px">מתחבר ב-USB למחשב או לכל מטען טלפון. ההתקנה לוקחת פחות מדקה ולא דורשת כלים.</p></div></details>
         <details><summary>מפרט טכני</summary><div><table class="spec" id="spec"></table></div></details>
         <details><summary>מה בקופסה</summary><div><ul id="box"></ul></div></details>
         <details><summary>משלוח, החזרות ואחריות</summary><div id="shipTxt"></div></details>
@@ -412,7 +432,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;b
     <div class="row rv-in"><div class="media"><video src="img/x/demo.mp4" poster="img/x/demo.jpg" autoplay muted loop playsinline preload="none" aria-label="סרטון: התקנת הפס על המסך ושליטה במגע"></video></div>
       <div><span class="eyebrow">התקנה</span><h3>שמים על המסך. זהו.</h3><p>תפס שיושב על המסך, בלי ברגים ובלי כלים. מחברים ב-USB למחשב או למטען, ומדליקים בנגיעה.</p><ul><li>פחות מדקה להתקנה</li><li>שולחן פנוי, בלי בסיס ובלי זרוע</li></ul></div></div>
   </div>
-  <div class="stats rv-in"><div><b>40/44</b><span>ס״מ, למסכים עד 27 אינץ׳ ומעלה</span></div><div><b>3</b><span>גווני אור + עמעום</span></div><div><b>RGB</b><span>מצב צבעים בנגיעה</span></div><div><b>USB</b><span>חיבור למחשב או מטען</span></div></div>
+  <div class="stats rv-in"><div><b>40/44</b><span>ס״מ, למסכים עד 27 אינץ׳ ומעלה</span></div><div><b>3</b><span>גווני אור + עמעום</span></div><div><b>1 דק׳</b><span>התקנה בלי ברגים וכלים</span></div><div><b>USB</b><span>חיבור למחשב או מטען</span></div></div>
   <div class="cmpWrap rv-in"><h3>איזה דגם מתאים לך</h3><table class="cmp">
     <thead><tr><th></th><th>Bar</th><th>Bar XL</th><th>Bar Duo</th></tr></thead>
     <tbody id="cmp"></tbody>
@@ -422,7 +442,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;b
 <section class="sec" id="about" style="padding-top:0"><div class="wrap">
   <div class="about rv-in">
     <span class="eyebrow">מי אנחנו</span><h2 style="margin-top:10px">מותג ישראלי קטן לתאורת סטאפ</h2>
-    <p>PIXLUX הוא מותג ישראלי קטן של תאורה לסטאפ: לשולחן העבודה, לחדר הגיימינג ולפינת הלימודים. התחלנו מהפס למסך, ובקרוב יגיעו עוד מוצרי LED ו-RGB. כל הזמנה מטופלת ידנית, ואם משהו לא בסדר, עונה לכם בן אדם ולא בוט.</p>
+    <p>PIXLUX הוא מותג ישראלי קטן של תאורה לסטאפ: לשולחן העבודה, לחדר הגיימינג ולפינת הלימודים. התחלנו מהפס למסך. כל הזמנה מטופלת ידנית, ואם משהו לא בסדר, עונה לכם בן אדם ולא בוט.</p>
   </div>
   
 </div></section>
@@ -488,9 +508,9 @@ const P=[
 ];
 const saleOn=()=>Date.now()<new Date(CONFIG.sale.end).getTime();
 const pr=p=>saleOn()?p.sale:p.price;
-const SPEC=[['אורך','40 ס"מ (Bar) או 44 ס"מ (Bar XL)'],['אור','3 גוונים: חם, ניטרלי וקר, עמעום רציף'],['מצב צבעים','RGB, כמה צבעים ומצבים'],['חיבור','USB, 5V'],['התאמה','מסך שטוח ומעוקל, עם מדבקה לייצוב'],['שליטה','מגע בצד הפס'],['אחריות',CONFIG.warrantyMonths+' חודשים']];
+const SPEC=[['אורך','40 ס"מ (Bar) או 44 ס"מ (Bar XL)'],['אור','3 גוונים: חם, ניטרלי וקר, עמעום רציף'],['חיבור','USB, 5V'],['התאמה','מסך שטוח ומעוקל, עם מדבקה לייצוב'],['שליטה','מגע בצד הפס'],['אחריות',CONFIG.warrantyMonths+' חודשים']];
 const BOX=['פס תאורה עם תפסן למסך','כבל USB','מדבקה דו-צדדית לייצוב (לא חובה)','מדריך התקנה בעברית'];
-const CMP=[['אורך','40 ס"מ','44 ס"מ','2 × 40 ס"מ'],['מתאים ל','מסך עד 27 אינץ׳','מסך גדול או מעוקל','עמדה עם שני מסכים'],['מצב צבעים RGB','✓','✓','✓'],['שליטה במגע','✓','✓','✓']];
+const CMP=[['אורך','40 ס"מ','44 ס"מ','2 × 40 ס"מ'],['מתאים ל','מסך עד 27 אינץ׳','מסך גדול או מעוקל','עמדה עם שני מסכים'],['שליטה במגע','✓','✓','✓']];
 const FAQ=[
   ['זה יתאים למסך שלי?','PIXLUX Bar מתאים לרוב המסכים השטוחים והמעוקלים. מסך עם גב מעוגל ובולט מאוד, מסך שתלוי צמוד לקיר או מחשב נייד עלולים לא להתאים. לא בטוחים? שלחו לנו במייל תמונה של המסך מהצד.'],
   ['איך מתקינים?','מניחים את התפסן על החלק העליון של המסך ומחברים את הכבל למחשב או למטען. בלי ברגים ובלי כלים.'],
@@ -541,7 +561,7 @@ const openDet=()=>{const d=document.getElementById(location.hash.slice(1));if(d&
 $('shipTxt').innerHTML=`<p>${shipLine}</p><p style="margin-top:8px">ביטול עסקה תוך 14 יום מקבלת המוצר. אחריות ${CONFIG.warrantyMonths} חודשים על תקלות במוצר: פס תקול מוחלף בחדש.</p>`;
 const ct=[];
 if(CONFIG.whatsapp)ct.push(`וואטסאפ: <a href="https://wa.me/${CONFIG.whatsapp}" style="display:inline">${CONFIG.phoneDisplay||CONFIG.whatsapp}</a>`);
-if(CONFIG.email)ct.push('מייל: '+CONFIG.email);
+if(CONFIG.email)ct.push(`מייל: <a href="mailto:${CONFIG.email}" style="display:inline">${CONFIG.email}</a>`);
 ct.push('מענה בימים א׳–ה׳');
 $('contactTxt').innerHTML=ct.join('<br>');
 $('legal').textContent=`© ${new Date().getFullYear()} PIXLUX · מופעל על ידי ${CONFIG.bizName}, עוסק פטור${CONFIG.bizId?' '+CONFIG.bizId:''}`;
@@ -579,7 +599,7 @@ tick();setInterval(()=>{const was=document.body.dataset.sale;tick();const now=St
 const sb=$('sbar'),hero=document.querySelector('.heroCta'),buy=document.querySelector('.pdp');const vis=new Map();
 const past=new Map();const io=new IntersectionObserver(es=>{es.forEach(e=>{vis.set(e.target,e.isIntersecting);past.set(e.target,!e.isIntersecting&&e.boundingClientRect.top<0)});const show=past.get(hero)&&!vis.get(buy)&&!$('drawer').classList.contains('on');sb.classList.toggle('on',!!show);sb.setAttribute('aria-hidden',String(!show))});io.observe(hero);io.observe(buy);
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv-in').forEach(el=>ro.observe(el));}
-$('opts').addEventListener('change',e=>{sel=e.target.value;upd();if(useReal){const m={basic:6,xl:7,pair:6}[sel];if(m!=null&&imgs[m])show(m)}});
+$('opts').addEventListener('change',e=>{sel=e.target.value;upd();if(useReal){const m={basic:3,xl:4,pair:3}[sel];if(m!=null&&imgs[m])show(m)}});
 $('qMinus').addEventListener('click',()=>{qty=Math.max(1,qty-1);upd()});
 $('qPlus').addEventListener('click',()=>{qty=Math.min(10,qty+1);upd()});
 upd();
