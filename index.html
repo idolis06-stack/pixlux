@@ -361,6 +361,19 @@ body{background:var(--bg)}
 .rv:hover{transform:none}
 .sbar{box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .ask{font-size:14px;color:var(--mute);margin-top:6px}.ask a{color:var(--ink)}
+/* ===== first screen 15.12: desk photo, price and buttons above the fold on phones ===== */
+.heroImg img{aspect-ratio:5/4}
+@media(max-width:960px){
+.heroIn{padding-block:20px 36px;gap:22px}
+.heroTxt{display:flex;flex-direction:column}
+.heroTxt .eyebrow{align-self:flex-start;order:0}
+.hero h1{order:1;margin-top:10px}
+.heroPrice{order:2;margin-top:16px}
+.heroCta{order:3;margin-top:14px}
+.lead{order:4;margin-top:18px}
+.heroTxt .chips{order:5}
+}
+@media(max-width:480px){.hero h1{font-size:36px}}
 </style>
 </head>
 <body>
@@ -381,7 +394,7 @@ body{background:var(--bg)}
       <div class="heroCta"><a class="btn" href="#buy">לבחירת דגם</a><a class="btn ghost" href="#how">איך זה עובד</a></div>
       <ul class="chips"><li>משלוח חינם עד הבית</li><li>אחריות 12 חודשים</li><li>ביטול תוך 14 יום</li></ul>
     </div>
-    <div class="heroImg"><img src="img/x/hero.jpg" alt="פס התאורה PIXLUX Bar דולק באור לבן חם, על רקע כחול כהה" width="1400" height="1400" fetchpriority="high"></div>
+    <div class="heroImg"><img src="img/x/desk.jpg" alt="פס התאורה PIXLUX Bar דולק מעל מסך מחשב ומאיר את השולחן והמקלדת" width="1080" height="865" fetchpriority="high"></div>
   </div>
   <div class="wrap"><div class="trust rv-in">
     <div><svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 5v4h-10z"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><span><b>משלוח חינם</b><small>עד הבית, לכל הארץ</small></span></div>
