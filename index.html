@@ -348,7 +348,7 @@ footer details>div{color:var(--mute)}
 const CONFIG={
   paypalMe:'pixluxstore',
   orderEmail:'pixluxil@gmail.com',                      /* לכאן יגיעו פרטי ההזמנות (דרך formsubmit.co) */
-  growLinks:{basic:'',pro:'',pair:''},/* קישורי תשלום מ-Grow לכל דגם */
+  growLinks:{any:'',basic:'',xl:'',pair:''},/* קישורי דף תשלום מ-Grow: any = דף אחד לכל סכום, או קישור לכל דגם */
   whatsapp:'',                        /* למשל 9725XXXXXXXX */
   phoneDisplay:'',                    /* למשל 05X-XXXXXXX */
   email:'pixluxil@gmail.com',
@@ -516,12 +516,14 @@ const render=()=>{
   }else{
     const t=total(),items=cart.map(l=>`${P.find(p=>p.id===l.id).name} ×${l.q}`).join(', ');
     let o='';
-    if(CONFIG.paypalMe)o+=`<a class="btn" id="ppBtn" href="https://paypal.me/${CONFIG.paypalMe}/${t}ILS" target="_blank" rel="noopener">תשלום ב-PayPal · ${fmt(t)}</a>`;
+    const gl=CONFIG.growLinks,one=cart.length===1?cart[0]:null,glink=(one&&one.q===1&&gl[one.id])||gl.any;
+    if(glink)o+=`<a class="btn" id="growBtn" href="${glink}" target="_blank" rel="noopener">תשלום באשראי, ביט או Apple Pay · ${fmt(t)}</a>`;
+    if(CONFIG.paypalMe)o+=`<a class="btn${glink?' alt':''}" id="ppBtn" href="https://paypal.me/${CONFIG.paypalMe}/${t}ILS" target="_blank" rel="noopener">תשלום ב-PayPal · ${fmt(t)}</a>`;
     if(!o)o='<p class="note">אמצעי התשלום יחוברו לפני ההשקה.</p>';
     body.innerHTML=`<h3>כמעט סיימנו</h3><div class="oid">מספר הזמנה: <b>${order.id}</b></div><p class="note">${items}<br>${order.name}, ${order.street}${order.apt?' '+order.apt:''}, ${order.city} ${order.zip}</p><div style="display:grid;gap:10px">${o}</div><p class="note" id="sendState">${order.sent?'פרטי ההזמנה התקבלו אצלנו.':'שולחים את פרטי ההזמנה…'}</p><p class="note">אחרי התשלום נשלח אישור למייל ${order.email}, ומספר מעקב כשהחבילה יוצאת.</p>`;
     foot.innerHTML=`<div class="tot"><span>לתשלום</span><span>${fmt(t)}</span></div><button class="btn alt" id="back2">חזרה לפרטים</button>`;
     $('back2').onclick=()=>{step='form';render()};
-    if($('ppBtn'))$('ppBtn').addEventListener('click',()=>{cart=[];save();$('cartCount').textContent='0';$('back2').remove()});
+    ['ppBtn','growBtn'].forEach(id=>{if($(id))$(id).addEventListener('click',()=>{cart=[];save();$('cartCount').textContent='0';if($('back2'))$('back2').remove()})});
   }
 };
 $('dBody').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;cart.splice(+b.dataset.i,1);save();render()});
@@ -553,7 +555,7 @@ $('dFoot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(b.id==='toCheck')ev('begin_checkout',ecom(items));
   else if(b.id==='toPay')setTimeout(()=>{const er=$('ferr');if(step==='pay')ev('add_shipping_info',ecom(items));else if(er&&er.textContent)ev('checkout_error',{message:er.textContent})},0);
   else if(b.id==='back'||b.id==='back2')ev('checkout_back',{from:step});});
-$('dBody').addEventListener('click',e=>{if(e.target.closest('#ppBtn'))ev('add_payment_info',Object.assign({payment_type:'paypal'},ecom(cart.map(l=>itemOf(l.id,l.q)))))},true);
+$('dBody').addEventListener('click',e=>{const pb=e.target.closest('#ppBtn,#growBtn');if(pb)ev('add_payment_info',Object.assign({payment_type:pb.id==='growBtn'?'grow':'paypal'},ecom(cart.map(l=>itemOf(l.id,l.q)))))},true);
 $('closeCart').addEventListener('click',()=>ev('close_cart',{step}));
 $('shade').addEventListener('click',()=>ev('close_cart',{step}));
 $('add').addEventListener('click',()=>{const l=cart.find(x=>x.id===sel);if(l)l.q=Math.min(10,l.q+qty);else cart.push({id:sel,q:qty});save();open()});
