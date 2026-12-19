@@ -21,7 +21,9 @@
 <link rel="preload" as="image" href="img/x/desk.jpg" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='800' font-size='18' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@600;800&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE calm, short Hebrew lines, facts only
    IDEA one product, one message, one button: light and plain, like an Apple/Muji product page
@@ -480,9 +482,9 @@ const sendOrder=async()=>{
   try{
     if(!CONFIG.orderEmail)throw 0;
     const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.orderEmail,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
-    if(!r.ok)throw 0;order.sent=true;
+    if(!r.ok)throw 0;order.sent=true;ev('order_details_sent',Object.assign({transaction_id:order.id},ecom(cart.map(l=>itemOf(l.id,l.q)))));
     if($('sendState'))$('sendState').textContent='פרטי ההזמנה התקבלו אצלנו.';
-  }catch(e){if($('sendState'))$('sendState').textContent=CONFIG.orderEmail?'לא הצלחנו לשלוח את פרטי ההזמנה. אחרי התשלום, כתבו לנו ל-'+CONFIG.orderEmail+' עם מספר ההזמנה.':''}
+  }catch(e){ev('order_details_failed',{order_id:order.id});if($('sendState'))$('sendState').textContent=CONFIG.orderEmail?'לא הצלחנו לשלוח את פרטי ההזמנה. אחרי התשלום, כתבו לנו ל-'+CONFIG.orderEmail+' עם מספר ההזמנה.':''}
 };
 let step='cart',order={};
 const render=()=>{
@@ -528,6 +530,32 @@ const close=()=>{$('drawer').classList.remove('on');document.body.classList.remo
 $('drawer').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...$('drawer').querySelectorAll('.box a[href],.box button,.box input,.box textarea')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 $('openCart').addEventListener('click',open);$('closeCart').addEventListener('click',close);$('shade').addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contains('on'))close()});
+/* ---- measurement (GA4): every step of the funnel, sent while the page is alive (in-app browsers often drop the exit beacon) ---- */
+const ev=(n,o)=>{try{gtag('event',n,Object.assign({transport_type:'beacon'},o||{}))}catch(e){}};
+const itemOf=(id,q)=>{const p=P.find(x=>x.id===id);return {item_id:id,item_name:p.name,price:pr(p),quantity:q||1}};
+const ecom=(items)=>({currency:'ILS',value:items.reduce((s,i)=>s+i.price*i.quantity,0),items});
+[5,15,30,60].forEach(sec=>setTimeout(()=>{if(document.visibilityState==='visible')ev('time_on_page',{seconds:sec})},sec*1000));
+{const done={};addEventListener('scroll',()=>{const h=document.documentElement,pc=Math.round((scrollY+innerHeight)/h.scrollHeight*100);[25,50,75].forEach(t=>{if(pc>=t&&!done[t]){done[t]=1;ev('scroll_depth',{percent:t})}})},{passive:true});}
+{const seen={};const so=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;if(e.isIntersecting&&!seen[id]){seen[id]=1;ev('view_section',{section:id});if(id==='buy')ev('view_item',ecom([itemOf(sel)]))}}),{threshold:.25});['how','buy','reviews','faq','about'].forEach(id=>{const el=$(id);if(el)so.observe(el)});}
+document.querySelector('.heroCta .btn').addEventListener('click',()=>ev('cta_click',{location:'hero'}));
+document.querySelector('#sbar .btn').addEventListener('click',()=>ev('cta_click',{location:'sticky_bar'}));
+$('openCart').addEventListener('click',()=>ev('open_cart',{items:count()}));
+$('opts').addEventListener('change',()=>ev('select_item',{item_list_name:'models',items:[itemOf(sel)]}));
+$('thumbs').addEventListener('click',()=>ev('engage',{what:'gallery'}));
+$('revs').addEventListener('click',()=>ev('engage',{what:'review_photo'}));
+$('revMore').addEventListener('click',()=>ev('engage',{what:'reviews_more'}));
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ev('engage',{what:'open_'+(d.id||d.querySelector('summary').textContent.trim().slice(0,30))})}));
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>ev('contact_click',{method:'email'})));
+document.querySelectorAll('footer .soc a').forEach(a=>a.addEventListener('click',()=>ev('social_click',{network:a.textContent.trim()})));
+$('add').addEventListener('click',()=>ev('add_to_cart',ecom([itemOf(sel,qty)])));
+$('dFoot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const items=cart.map(l=>itemOf(l.id,l.q));
+  if(b.id==='toCheck')ev('begin_checkout',ecom(items));
+  else if(b.id==='toPay')setTimeout(()=>{const er=$('ferr');if(step==='pay')ev('add_shipping_info',ecom(items));else if(er&&er.textContent)ev('checkout_error',{message:er.textContent})},0);
+  else if(b.id==='back'||b.id==='back2')ev('checkout_back',{from:step});});
+$('dBody').addEventListener('click',e=>{if(e.target.closest('#ppBtn'))ev('add_payment_info',Object.assign({payment_type:'paypal'},ecom(cart.map(l=>itemOf(l.id,l.q)))))},true);
+$('closeCart').addEventListener('click',()=>ev('close_cart',{step}));
+$('shade').addEventListener('click',()=>ev('close_cart',{step}));
 $('add').addEventListener('click',()=>{const l=cart.find(x=>x.id===sel);if(l)l.q=Math.min(10,l.q+qty);else cart.push({id:sel,q:qty});save();open()});
 render();
 }
