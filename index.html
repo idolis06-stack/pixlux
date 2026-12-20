@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pixlux.shop/">
 <meta name="theme-color" content="#faf9f7">
-<link rel="preload" as="image" href="img/x/desk.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/x/hero-loop.jpg" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='800' font-size='18' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +74,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(250,249,247,.92);backdro
 .heroCta .btn{min-width:240px}
 .chips{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--mute)}
 .chips li::before,.tl li::before{content:"✓";color:var(--ok);font-weight:800;margin-inline-end:6px}
-.heroImg img{width:100%;height:auto;display:block;border-radius:16px;aspect-ratio:5/4;object-fit:cover}
+.heroImg img,.heroImg video{width:100%;height:auto;display:block;border-radius:16px;aspect-ratio:1/1;object-fit:cover;object-position:50% 45%;background:#0d1018}
 
 /* benefits */
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -249,7 +249,7 @@ footer details>div{color:var(--mute)}
       <div class="heroCta"><a class="btn" href="#buy">לבחירת דגם</a></div>
       <ul class="chips"><li>אחריות 12 חודשים</li><li>ביטול תוך 14 יום</li><li>תשלום דרך PayPal</li></ul>
     </div>
-    <div class="heroImg"><img src="img/x/desk.jpg" alt="פס התאורה PIXLUX Bar דולק מעל מסך מחשב ומאיר את השולחן והמקלדת" width="1080" height="865" fetchpriority="high"></div>
+    <div class="heroImg"><video src="img/x/hero-loop.mp4" poster="img/x/hero-loop.jpg" autoplay muted loop playsinline preload="auto" width="720" height="900" aria-label="פס התאורה PIXLUX Bar נדלק מעל מסך מחשב ומאיר את השולחן והמקלדת"></video></div>
   </div>
 </section>
 
