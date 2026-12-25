@@ -470,23 +470,26 @@ cart=cart.filter(l=>P.some(p=>p.id===l.id));
 const total=()=>cart.reduce((s,l)=>s+pr(P.find(p=>p.id===l.id))*l.q,0);
 const count=()=>cart.reduce((s,l)=>s+l.q,0);
 const ITEMS={basic:{v:'40cm With RGB',n:1},xl:{v:'44cm With RGB',n:1},pair:{v:'40cm With RGB',n:2}};
-const sendOrder=async()=>{
+const sendOrder=async(current=order)=>{
+  if(current.sent||current.sending)return;current.sending=true;
+  const items=cart.map(l=>itemOf(l.id,l.q));
   const t=total();
   const buy=cart.map(l=>{const s=ITEMS[l.id];return `${s.v} × ${s.n*l.q}`}).join('\n');
   const lines=cart.map(l=>{const p=P.find(x=>x.id===l.id);return `${p.name} × ${l.q} = ${fmt(pr(p)*l.q)}`}).join('\n');
-  const body={_subject:`הזמנה חדשה ${order.id} – ${fmt(t)}`,_template:'box',_captcha:'false',
-    'מספר הזמנה':order.id,'סה״כ לתשלום (לחפש ב-PayPal לפי שם הלקוח או המייל והסכום)':fmt(t),'מה הלקוח הזמין':lines,
+  const body={_subject:`הזמנה חדשה ${current.id} – ${fmt(t)}`,_template:'box',_captcha:'false',
+    'מספר הזמנה':current.id,'סה״כ לתשלום (לחפש ב-PayPal לפי שם הלקוח או המייל והסכום)':fmt(t),'מה הלקוח הזמין':lines,
     'פריטים לשליחה':buy,
-    'Contact name':order.name,'Mobile':order.phone,'Street':order.street,'Apartment':order.apt||'-','City':order.city,'ZIP':order.zip,'Country':'Israel',
-    'מייל הלקוח':order.email,'הערות לשליח':order.note||'-'};
+    'Contact name':current.name,'Mobile':current.phone,'Street':current.street,'Apartment':current.apt||'-','City':current.city,'ZIP':current.zip,'Country':'Israel',
+    'מייל הלקוח':current.email,'הערות לשליח':current.note||'-'};
   try{
     if(!CONFIG.orderEmail)throw 0;
     const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.orderEmail,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
-    if(!r.ok)throw 0;order.sent=true;ev('order_details_sent',Object.assign({transaction_id:order.id},ecom(cart.map(l=>itemOf(l.id,l.q)))));
-    if($('sendState'))$('sendState').textContent='פרטי ההזמנה התקבלו אצלנו.';
-  }catch(e){ev('order_details_failed',{order_id:order.id});if($('sendState'))$('sendState').textContent=CONFIG.orderEmail?'לא הצלחנו לשלוח את פרטי ההזמנה. אחרי התשלום, כתבו לנו ל-'+CONFIG.orderEmail+' עם מספר ההזמנה.':''}
+    if(!r.ok)throw 0;current.sent=true;ev('order_details_sent',Object.assign({transaction_id:current.id},ecom(items)));
+  }catch(e){ev('order_details_failed',{order_id:current.id})}
+  finally{current.sending=false;if(current===order&&$('sendState'))$('sendState').textContent=sendState()}
 };
 let step='cart',order={};
+const sendState=()=>order.sent?'פרטי ההזמנה התקבלו אצלנו.':order.sending?'שולחים את פרטי ההזמנה…':'לא הצלחנו לשלוח את פרטי ההזמנה. חזרו לפרטים והמשיכו שוב כדי לנסות מחדש.'+(CONFIG.orderEmail?' אם כבר שילמתם, אל תשלמו שוב; כתבו לנו ל-'+CONFIG.orderEmail+' עם מספר ההזמנה.':'');
 const render=()=>{
   $('cartCount').textContent=count();
   const body=$('dBody'),foot=$('dFoot');
@@ -506,12 +509,12 @@ const render=()=>{
       if(!/^0\d{8,9}$|^\+?972\d{8,9}$/.test(v('fp').replace(/[\s-]/g,''))){$('ferr').textContent='נא לבדוק את מספר הטלפון.';return}
       if(!/^\S+@\S+\.\S+$/.test(v('fe'))){$('ferr').textContent='נא לבדוק את כתובת המייל.';return}
       if(!/^\d{7}$/.test(v('fz'))){$('ferr').textContent='נא למלא מיקוד בן 7 ספרות.';return}
-      try{localStorage.setItem('pixlux-addr',JSON.stringify({fn:v('fn'),fp:v('fp'),fe:v('fe'),fa:v('fa'),fa2:v('fa2'),fc:v('fc'),fz:v('fz')}))}catch(e){}
+      try{localStorage.setItem('pixlux-addr',JSON.stringify({fn:v('fn'),fp:v('fp'),fe:v('fe'),fa:v('fa'),fa2:v('fa2'),fc:v('fc'),fz:v('fz'),fo:v('fo')}))}catch(e){}
       const sig=JSON.stringify([cart,v('fn'),v('fp'),v('fe'),v('fa'),v('fa2'),v('fc'),v('fz'),v('fo')]);
-      if(order.sig===sig&&order.id){step='pay';render();return}
+      if(order.sig===sig&&order.id){step='pay';if(!order.sent&&!order.sending)sendOrder();render();return}
       const d=new Date(),id='PX-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
       order={id,name:v('fn'),phone:v('fp'),email:v('fe'),street:v('fa'),apt:v('fa2'),city:v('fc'),zip:v('fz'),note:v('fo'),sent:false,sig};
-      step='pay';render();sendOrder();
+      step='pay';sendOrder();render();
     };
   }else{
     const t=total(),items=cart.map(l=>`${P.find(p=>p.id===l.id).name} ×${l.q}`).join(', ');
@@ -520,10 +523,9 @@ const render=()=>{
     if(glink)o+=`<a class="btn" id="growBtn" href="${glink}" target="_blank" rel="noopener">תשלום באשראי, ביט או Apple Pay · ${fmt(t)}</a>`;
     if(CONFIG.paypalMe)o+=`<a class="btn${glink?' alt':''}" id="ppBtn" href="https://paypal.me/${CONFIG.paypalMe}/${t}ILS" target="_blank" rel="noopener">תשלום ב-PayPal · ${fmt(t)}</a>`;
     if(!o)o='<p class="note">אמצעי התשלום יחוברו לפני ההשקה.</p>';
-    body.innerHTML=`<h3>כמעט סיימנו</h3><div class="oid">מספר הזמנה: <b>${order.id}</b></div><p class="note">${items}<br>${order.name}, ${order.street}${order.apt?' '+order.apt:''}, ${order.city} ${order.zip}</p><div style="display:grid;gap:10px">${o}</div><p class="note" id="sendState">${order.sent?'פרטי ההזמנה התקבלו אצלנו.':'שולחים את פרטי ההזמנה…'}</p><p class="note">אחרי התשלום נשלח אישור למייל ${order.email}, ומספר מעקב כשהחבילה יוצאת.</p>`;
+    body.innerHTML=`<h3>כמעט סיימנו</h3><div class="oid">מספר הזמנה: <b>${order.id}</b></div><p class="note">${items}<br>${order.name}, ${order.street}${order.apt?' '+order.apt:''}, ${order.city} ${order.zip}</p><div style="display:grid;gap:10px">${o}</div><p class="note" id="sendState">${sendState()}</p><p class="note">הסל נשמר גם אחרי המעבר לתשלום. אם כבר שילמתם, אין צורך לשלם שוב. אחרי שנאמת את התשלום נשלח אישור למייל ${order.email}, ומספר מעקב כשהחבילה יוצאת.</p>`;
     foot.innerHTML=`<div class="tot"><span>לתשלום</span><span>${fmt(t)}</span></div><button class="btn alt" id="back2">חזרה לפרטים</button>`;
     $('back2').onclick=()=>{step='form';render()};
-    ['ppBtn','growBtn'].forEach(id=>{if($(id))$(id).addEventListener('click',()=>{cart=[];save();$('cartCount').textContent='0';if($('back2'))$('back2').remove()})});
   }
 };
 $('dBody').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;cart.splice(+b.dataset.i,1);save();render()});
